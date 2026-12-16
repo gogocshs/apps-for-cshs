@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>학생 이동 알림</title>
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#141413,#f4f4f0);--mid:light-dark(#5c5c57,#b4b4ac);--slab:light-dark(#ecece8,#2a2a28);--line:light-dark(#bdbdb7,#55554f);--hit:#ffe600;--warn:light-dark(#b3261e,#ff9c92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;display:flex;flex-direction:column;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+[hidden]{display:none!important}
+.in{width:100%;max-width:640px;margin:0 auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{flex:none;padding-top:14px;background:var(--bg);border-bottom:1px solid var(--line)}
+h1{font-size:22px;line-height:1.2;margin:0 0 10px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-bottom:12px}
+.kinds button{min-height:48px;border:0;border-radius:6px;background:var(--slab);font-size:14px;line-height:1.25;padding:4px}
+.kinds button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.txt{border:0;background:none;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;font-size:14px;margin-top:-9px;white-space:nowrap}
+main{flex:1;overflow-y:auto;padding-block:18px 32px}
+</style>
+<header><div class="in"><div class="top"><h1>학생 이동 알림</h1><button class="txt" id="reset" type="button">새로 작성</button></div>
+<div class="kinds" id="kinds" role="group" aria-label="상황 선택"></div></div></header>
+<main id="main"><div class="in">
+<style>
+h2{font-size:18px;margin:26px 0 10px}h2:first-child{margin-top:0}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px}
+.f{grid-column:span 6;display:block;font-size:14px;font-weight:500}.f.h{grid-column:span 3}.f.t{grid-column:span 2}
+.f input,.f select,.f textarea{display:block;width:100%;margin-top:4px;min-height:48px;padding:10px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px;font-weight:400}
+.f textarea{min-height:84px;resize:vertical;line-height:1.5}.f small,.hint{display:block;font-size:13px;font-weight:400;color:var(--mid);margin-top:4px}
+.f b{color:var(--warn);font-weight:700}
+</style>
+<section id="v-msg"><form id="form" autocomplete="off"><div class="g">
+<label class="f" for="me">담임교사 <b>*</b><input id="me" type="text"></label>
+<label class="f h" for="gr">학년 <b>*</b><select id="gr"><option value="">선택</option><option>1</option><option>2</option><option>3</option></select></label>
+<label class="f h" for="cl">반 <b>*</b><input id="cl" type="number" inputmode="numeric" min="1"></label>
+<label class="f" for="nm"><span id="nmL">학생 이름</span> <b>*</b><input id="nm" type="text"><small id="nmH" hidden>여러 명이면 쉼표로 나누세요. 인원을 자동으로 셉니다.</small></label>
+<label class="f" id="d1W" for="d1"><span id="d1L">전입일</span> <b>*</b><input id="d1" type="date"></label>
+<label class="f h" id="d2W" for="d2" hidden>종료일 <b>*</b><input id="d2" type="date"></label>
+<label class="f" for="why"><span id="whyL">사유</span> (선택)<input id="why" type="text"><small>모든 부서가 함께 봅니다. 민감한 내용은 적지 마세요.</small></label>
+</div></form>
+<style>
+.out{margin-top:24px;border-top:2px solid var(--ink);padding-top:14px}.out h2{margin:0}
+.out textarea{display:block;width:100%;border:0;border-radius:6px;background:var(--slab);padding:13px 14px;font-size:16px;line-height:1.6;resize:none;overflow:hidden;margin-top:10px}
+.note{margin:6px 0 0;font-size:14px;color:var(--mid)}.note button{border:0;background:none;color:inherit;text-decoration:underline;padding:10px 4px;font:inherit}
+.two{display:flex;gap:8px;margin-top:8px}.two button{flex:1;min-height:50px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:700}
+.go{width:100%;min-height:54px;margin-top:12px;border:0;border-radius:6px;background:var(--hit);color:#141413;font-weight:700;font-size:17px}
+</style>
+<div class="out"><h2>모든 부서에 보낼 문구</h2><p class="note" id="when"></p><textarea id="msg" aria-label="모든 부서에 보낼 문구" spellcheck="false"></textarea>
+<p class="note" id="edN" hidden>직접 고친 문구입니다. <button type="button" id="re">자동 문구로 되돌리기</button></p>
+<button class="go" id="sh" type="button" hidden>카톡·문자로 공유</button>
+<div class="two"><button id="cp" type="button">문구 복사</button><button id="sms" type="button" hidden>문자로 보내기</button></div>
+<p class="note">학생 정보는 저장하거나 전송하지 않습니다. 화면을 닫으면 사라지고, 담임교사와 학반만 이 기기에 남습니다.</p></div></section>
+<style>
+.flow{display:grid;justify-items:center}.flow>*{width:100%}
+.bx{border:1.5px solid var(--line);border-radius:6px;padding:11px 12px;text-align:center;background:var(--bg)}.bx strong{display:block}.bx span{display:block;font-size:14px;color:var(--mid);line-height:1.45}
+.bx.m{border:0;background:var(--ink);color:var(--bg)}.bx.m span{color:inherit}
+.dn{width:1.5px!important;height:22px;background:var(--line);position:relative}.dn::after{content:"";position:absolute;left:-4px;bottom:0;border:5px solid transparent;border-top:8px solid var(--line);border-bottom:0}
+.q{display:grid;grid-template-columns:minmax(0,1.1fr) 46px minmax(0,1fr);align-items:center}
+.q>b{display:grid;place-items:center;min-height:88px;background:var(--hit);color:#141413;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);font-size:15px}
+.q>i{font-style:normal;font-size:13px;text-align:center;border-bottom:1.5px solid var(--line);align-self:center;margin-bottom:20px}
+.yes{font-size:13px;text-align:center;color:var(--mid)}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:var(--slab);border-radius:8px;padding:8px}
+.four div{border-radius:6px;background:var(--bg);padding:12px 8px;font-size:14px;line-height:1.5;text-align:center}.four strong{display:block;font-size:16px;margin-bottom:2px}.four .w{grid-column:span 2}
+</style>
+<section id="v-flow" hidden><h2 id="ft"></h2><div class="flow" id="flow"></div></section>
+</div></main>
+<style>
+nav{flex:none;border-top:1px solid var(--line);background:var(--bg)}nav .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+nav button{border:0;background:none;min-height:56px;font-size:15px;color:var(--mid);border-top:4px solid transparent}
+nav button[aria-current=true]{color:var(--ink);font-weight:700;border-top-color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:6px;font-size:15px;width:max-content;max-width:calc(100% - 32px)}
+</style>
+<nav aria-label="화면"><div class="in"><button type="button" data-v="msg">알림 작성</button><button type="button" data-v="flow">순서도</button></div></nav>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KIND={in:'전입',out:'전출',solo:'개인 체험학습',group:'단체 체험학습'};
+const WHEN={in:'학교장 허가가 난 뒤에 보냅니다.',out:'전출일이 확정된 뒤에 보냅니다.',solo:'학교장 허가가 난 뒤에 보냅니다.',group:'참가 명단이 확정된 뒤에 보냅니다.'};
+const FLOW={
+in:{a:'전입 결정을 담임교사에게 알림',b:'신청서류 확인, 교무실에 심의 요청',q:'학교장 허가?',n:['보호자에게 연락','서류 보완·결과 안내'],y:'예',p:[['급식 시작일','알레르기','먹는 끼니'],['전입일','수익자부담 경비','교육비 지원 여부'],['입사일','호실 배정','보호자 연락처'],['학적·자료 요청','교과교사 전달','교감·교장 보고']],z:[['첫 등교 확인','보건·상담 담당에게 유의 사항 전달'],['1주 후 보호자에게 연락','학교생활 적응 상황 안내']]},
+out:{a:'전출 결정을 담임교사에게 알림',b:'사유·희망일·전입 예정교 확인',q:'전출일 확정?',n:['보호자에게 연락','서류 보완·일정 확인'],y:'예',p:[['급식 중지일','끼니 구분'],['전출일','미납금·환불금 정산'],['퇴사일','짐 반출','호실 점검·열쇠'],['교감·교장 보고','성적·세특 마감','학교폭력 사안 확인']],z:[['교무실이 전입교에 연락','나이스 자료 전송, 담당자 연락처 전달'],['전입교 등교 확인','등교하지 않았으면 즉시 교감에게 보고하고 보호자에게 연락']]},
+solo:{a:'담임교사에게 신청서 제출',b:'기간·장소·동행 보호자 확인 후 결재',q:'학교장 허가?',n:['보호자에게 불허 안내','사유 설명, 정상 등교'],y:'예: 보호자에게 허가 통보',p:[['급식 제외 기간','급식 재개'],['체험학습 기간','급식비 정산 여부'],['귀가·귀사 일시','귀가 방법','인계받을 보호자'],['출결 등록','교과교사 전달','겹치는 수행평가']],z:[['체험학습 중 안전 확인','담임이 학칙에 따라 연락 유지'],['등교 확인·보고서 접수','교무실에 알려 출석인정 처리']]},
+group:{a:'담임교사에게 참가 여부·동의서 제출',b:'참가·미참가 명단, 건강 유의 사항 정리',q:'명단 확정?',n:['보호자에게 연락','미제출 동의서 확인'],y:'예: 인솔 책임자에게도 명단 전달',p:[['급식 제외 인원','날짜·끼니'],['참가 인원','경비 납부·환불'],['외박 학생 명단','귀사 예정 시각'],['참가·미참가 명단','수업 교체','미참가 학생 지도']],z:[['출발·도착·귀교 보고','인솔 책임자가 교감에게 시각·인원·이상 유무 전달'],['귀교 인원 확인','담임은 귀가, 사감교사는 귀사 확인']]}};
+const IDS=['me','gr','cl','nm','d1','d2','why'],REQ={me:'담임교사',gr:'학년',cl:'반',nm:'학생 이름',d1:'날짜',d2:'종료일'};
+const trip=()=>S.k==='solo'||S.k==='group';
+let S={n:2,k:'in',v:'msg',f:{},ed:null};
+try{Object.assign(S.f,JSON.parse(localStorage.getItem('move-sender')||'{}'))}catch{}
+if(!S.f.me)try{S.f.me=localStorage.getItem('move-homeroom')||''}catch{}
+const W='일월화수목금토';
+const day=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number),t=new Date(y,m-1,d);return`${m}월 ${d}일(${W[t.getDay()]})`};
+const g=k=>String(S.f[k]??'').trim();
+function make(){
+ const need=(x,l)=>x||`[${l}]`,k=S.k,a=g('nm').split(/[,\n]+/).map(x=>x.trim()).filter(Boolean);
+ const d=need(day(g('d1')),trip()?'시작일':KIND[k]+'일'),e=need(day(g('d2')),'종료일'),p=g('d1')&&g('d1')===g('d2')?d:`${d} ~ ${e}`;
+ const who=k==='group'?`${need(g('gr'),'학년')}학년 ${need(g('cl'),'반')}반${a.length?' '+a.length+'명':''}`:`${need(g('gr'),'학년')}학년 ${need(g('cl'),'반')}반 ${need(g('nm'),'이름')}`;
+ const T={
+ in:[`전입일: ${d}`,[`급식소: ${d}부터 급식 시작`,'행정실: 수익자부담 경비, 교육비 지원 확인','기숙사(기숙사생인 경우): 호실 배정, 사감교사에게 전달','교무실: 학적 등록, 전적교 자료 요청, 교과 담당교사 안내, 교감·교장 보고']],
+ out:[`전출일: ${d}`,[`급식소: ${d}까지 급식, 이후 중지`,'행정실: 미납금·환불금 정산','기숙사(기숙사생인 경우): 퇴사, 호실 점검, 사감교사에게 전달','교무실: 성적·세특 마감 안내, 나이스 자료 전송, 교감·교장 보고']],
+ solo:[`기간: ${p}`,['급식소: 체험학습 기간 급식 제외','행정실: 급식비 등 정산 여부 확인','기숙사(기숙사생인 경우): 귀가·귀사 확인, 사감교사에게 전달','교무실: 출결 등록, 교과 담당교사 안내']],
+ group:[`기간: ${p}`,[`급식소: 체험학습 기간 ${a.length?a.length+'명 ':''}급식 제외`,'행정실: 참가 인원과 경비 확인','기숙사(기숙사생이 있는 경우): 귀사 확인, 사감교사에게 전달','교무실: 수업 교체, 미참가 학생 지도, 교과 담당교사 안내']]}[k];
+ return[`[${k==='solo'?'체험학습':KIND[k]} 알림] ${who}`,`- ${T[0]}`,k==='group'&&`- 참가 학생: ${a.length?a.join(', '):'[이름]'}`,!!g('why')&&`- ${k==='group'?'행사·사유':'사유'}: ${g('why')}`,'','[부서별 협조 사항]',...T[1].map(x=>'- '+x),'',`확인 부탁드립니다. 담임 ${need(g('me'),'담임교사')}`].filter(x=>x!==false).join('\n');
+}
+const fit=()=>{const t=$('#msg');t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+function msg(){$('#msg').value=S.ed??make();$('#edN').hidden=S.ed==null;fit()}
+function form(){
+ for(const i of IDS)$('#'+i).value=S.f[i]??'';
+ const t=trip(),q=S.k==='group';
+ $('#d1L').textContent=t?'시작일':KIND[S.k]+'일';$('#d1W').classList.toggle('h',t);$('#d2W').hidden=!t;
+ $('#nmL').textContent=q?'참가 학생 이름':'학생 이름';$('#nmH').hidden=!q;$('#whyL').textContent=q?'행사명·사유':'사유';$('#when').textContent=WHEN[S.k];
+}
+function flow(){
+ const F=FLOW[S.k],box=(a,c='')=>`<div class="bx ${c}"><strong>${a[0]}</strong><span>${a[1]}</span></div>`,dn='<div class="dn"></div>';
+ $('#ft').textContent=KIND[S.k]+' 연락 순서';
+ $('#flow').innerHTML=box(['학생·보호자',F.a])+dn+box(['담임교사 접수',F.b],'m')+dn+`<div class="q"><b>${F.q}</b><i>아니오</i>${box(F.n)}</div><div class="yes">${F.y}</div>`+dn+`<div class="four">${F.p.map((p,i)=>`<div><strong>${['급식소','행정실','기숙사 담당교사','교무실'][i]}</strong>${p.join('<br>')}</div>`).join('')}<div class="w"><strong>사감교사</strong>기숙사 담당교사가 이어서 전달</div></div>`+F.z.map(z=>dn+box(z)).join('');
+}
+function all(){
+ $('#kinds').innerHTML=Object.entries(KIND).map(([k,t])=>`<button type="button" data-kind="${k}" aria-pressed="${k===S.k}">${t.replace(' ','<br>')}</button>`).join('');
+ for(const x of['msg','flow'])$('#v-'+x).hidden=x!==S.v;
+ $$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===S.v));form();flow();msg();$('#main').scrollTop=0}
+let tt;const toast=s=>{const t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2400)};
+$('#kinds').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.k=b.dataset.kind;S.ed=null;all()}});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.v=b.dataset.v;all()}});
+$('#form').addEventListener('submit',e=>e.preventDefault());
+const onIn=e=>{const i=e.target.id;if(!IDS.includes(i)||S.f[i]===e.target.value)return;S.f[i]=e.target.value;S.ed=null;msg();
+ if(i==='me'||i==='gr'||i==='cl')try{localStorage.setItem('move-sender',JSON.stringify({me:S.f.me,gr:S.f.gr,cl:S.f.cl}))}catch{}};
+$('#form').addEventListener('input',onIn);$('#form').addEventListener('change',onIn);
+$('#msg').addEventListener('input',e=>{S.ed=e.target.value;$('#edN').hidden=false;fit()});
+$('#re').addEventListener('click',()=>{S.ed=null;msg()});
+const ready=()=>{
+ const m=IDS.find(i=>REQ[i]&&(i!=='d2'||trip())&&!g(i));
+ if(m){toast(REQ[m]+' 항목을 입력하세요.');$('#'+m).focus();return false}
+ if(trip()&&g('d2')<g('d1')){toast('종료일이 시작일보다 빠릅니다.');$('#d2').focus();return false}
+ return true};
+async function copy(){const t=$('#msg');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch{t.focus();t.select();try{ok=document.execCommand('copy')}catch{}}
+ toast(ok?'복사했습니다. 카톡이나 문자에 붙여 넣으세요.':'문구를 선택했습니다. 길게 눌러 복사하세요.')}
+$('#cp').addEventListener('click',()=>{if(ready())copy()});
+if(navigator.share)$('#sh').hidden=false;
+if(matchMedia('(pointer:coarse)').matches)$('#sms').hidden=false;
+$('#sh').addEventListener('click',async()=>{if(!ready())return;try{await navigator.share({text:$('#msg').value})}catch(e){if(e.name!=='AbortError')copy()}});
+$('#sms').addEventListener('click',()=>{if(ready())location.href='sms:?&body='+encodeURIComponent($('#msg').value)});
+$('#reset').addEventListener('click',()=>{const{me,gr,cl}=S.f;S.f={me,gr,cl};S.ed=null;S.v='msg';all();toast('이름, 날짜, 사유를 지웠습니다.')});
+window.addEventListener('resize',fit);
+all();
+}
+</script></body></html>

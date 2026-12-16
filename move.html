@@ -11,39 +11,52 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;display:flex;flex-direction:column;word-break:keep-all;overflow-wrap:anywhere}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
-[hidden]{display:none!important}
+[hidden]{display:none!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .in{width:100%;max-width:640px;margin:0 auto;padding-inline:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{flex:none;padding-top:14px;background:var(--bg);border-bottom:1px solid var(--line)}
-h1{font-size:22px;line-height:1.2;margin:0 0 10px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-bottom:12px}
-.kinds button{min-height:48px;border:0;border-radius:6px;background:var(--slab);font-size:14px;line-height:1.25;padding:4px}
+header{flex:none;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:stretch;gap:6px;border-bottom:1px solid var(--line)}
+.top button{border:0;background:none;min-height:54px;font-size:17px;color:var(--mid);border-bottom:4px solid transparent;padding:0 14px}
+.top [data-v]{flex:1}.top [aria-current=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.top #reset{font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:0 4px;white-space:nowrap}
+.kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding-block:12px}
+.kinds button{min-height:50px;border:0;border-radius:6px;background:var(--slab);font-size:14px;line-height:1.25;padding:4px 0}
 .kinds button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
-.txt{border:0;background:none;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;font-size:14px;margin-top:-9px;white-space:nowrap}
 main{flex:1;overflow-y:auto;padding-block:18px 32px}
 </style>
-<header><div class="in"><div class="top"><h1>학생 이동 알림</h1><button class="txt" id="reset" type="button">새로 작성</button></div>
-<div class="kinds" id="kinds" role="group" aria-label="상황 선택"></div></div></header>
+<h1 class="vh">학생 이동 알림</h1>
+<header><nav class="in" aria-label="화면"><div class="top"><button type="button" data-v="msg">알림 작성</button><button type="button" data-v="flow">순서도 보기</button><button id="reset" type="button">새로 작성</button></div></nav>
+<div class="in kinds" id="kinds" role="group" aria-label="상황 선택"></div></header>
 <main id="main"><div class="in">
 <style>
-h2{font-size:18px;margin:26px 0 10px}h2:first-child{margin-top:0}
+h2{font-size:18px;margin:0 0 10px}
 .g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px}
 .f{grid-column:span 6;display:block;font-size:14px;font-weight:500}.f.h{grid-column:span 3}.f.t{grid-column:span 2}
 .f input,.f select,.f textarea{display:block;width:100%;margin-top:4px;min-height:48px;padding:10px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px;font-weight:400}
 .f textarea{min-height:84px;resize:vertical;line-height:1.5}.f small,.hint{display:block;font-size:13px;font-weight:400;color:var(--mid);margin-top:4px}
 .f b{color:var(--warn);font-weight:700}
+
+fieldset{border:0;margin:0;padding:0;grid-column:span 6}legend{font-size:14px;font-weight:500;padding:0;margin-bottom:4px}legend b{color:var(--warn)}
+.ch{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.ch label{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border:1px solid var(--line);border-radius:6px;font-size:15px;cursor:pointer}
+.ch label:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+.ch input{width:19px;height:19px;margin:0;flex:none;accent-color:light-dark(#141413,#ffe600)}
+.days{grid-column:span 6;margin:-4px 0 0;font-size:14px;font-weight:500}.days:empty{display:none}
+@media(max-width:359px){.ch label{gap:4px;font-size:14px}}
 </style>
 <section id="v-msg"><form id="form" autocomplete="off"><div class="g">
+<fieldset id="abW"><legend>결석 사유 <b>*</b></legend><div class="ch" style="--n:4" id="ab"></div></fieldset>
 <label class="f" for="me">담임교사 <b>*</b><input id="me" type="text"></label>
-<label class="f h" for="gr">학년 <b>*</b><select id="gr"><option value="">선택</option><option>1</option><option>2</option><option>3</option></select></label>
-<label class="f h" for="cl">반 <b>*</b><input id="cl" type="number" inputmode="numeric" min="1"></label>
+<fieldset style="grid-column:span 6"><legend>학년 <b>*</b></legend><div class="ch" style="--n:3" id="gr"></div></fieldset>
+<fieldset><legend>학반 <b>*</b></legend><div class="ch" style="--n:3" id="cl"></div></fieldset>
 <label class="f" for="nm"><span id="nmL">학생 이름</span> <b>*</b><input id="nm" type="text"><small id="nmH" hidden>여러 명이면 쉼표로 나누세요. 인원을 자동으로 셉니다.</small></label>
-<label class="f" id="d1W" for="d1"><span id="d1L">전입일</span> <b>*</b><input id="d1" type="date"></label>
-<label class="f h" id="d2W" for="d2" hidden>종료일 <b>*</b><input id="d2" type="date"></label>
-<label class="f" for="why"><span id="whyL">사유</span> (선택)<input id="why" type="text"><small>모든 부서가 함께 봅니다. 민감한 내용은 적지 마세요.</small></label>
+<fieldset id="rgW"><legend>날짜 <b>*</b></legend><div class="ch" style="--n:2" id="rg"></div></fieldset>
+<label class="f" id="d1W" for="d1"><span id="d1L">날짜</span><b id="d1B"> *</b><input id="d1" type="date"></label>
+<label class="f h" id="d2W" for="d2" hidden>종료일<input id="d2" type="date"></label>
+<p class="days" id="days" role="status"></p>
+<label class="f" for="why"><span id="whyL">사유</span> (선택)<input id="why" type="text"><small id="whyH"></small></label>
 </div></form>
 <style>
 .out{margin-top:24px;border-top:2px solid var(--ink);padding-top:14px}.out h2{margin:0}
@@ -72,81 +85,99 @@ h2{font-size:18px;margin:26px 0 10px}h2:first-child{margin-top:0}
 <section id="v-flow" hidden><h2 id="ft"></h2><div class="flow" id="flow"></div></section>
 </div></main>
 <style>
-nav{flex:none;border-top:1px solid var(--line);background:var(--bg)}nav .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-nav button{border:0;background:none;min-height:56px;font-size:15px;color:var(--mid);border-top:4px solid transparent}
-nav button[aria-current=true]{color:var(--ink);font-weight:700;border-top-color:var(--ink)}
-#toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:6px;font-size:15px;width:max-content;max-width:calc(100% - 32px)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:6px;font-size:15px;width:max-content;max-width:calc(100% - 32px)}
 </style>
-<nav aria-label="화면"><div class="in"><button type="button" data-v="msg">알림 작성</button><button type="button" data-v="flow">순서도</button></div></nav>
 <div id="toast" role="status" hidden></div>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const KIND={in:'전입',out:'전출',solo:'개인 체험학습',group:'단체 체험학습'};
-const WHEN={in:'학교장 허가가 난 뒤에 보냅니다.',out:'전출일이 확정된 뒤에 보냅니다.',solo:'학교장 허가가 난 뒤에 보냅니다.',group:'참가 명단이 확정된 뒤에 보냅니다.'};
+const KIND={abs:'결석',in:'전입',out:'전출',solo:'개인 체험학습',group:'단체 체험학습'};
+const WHEN={abs:'보호자에게 결석 사유를 확인한 뒤에 보냅니다.',in:'학교장 허가가 난 뒤에 보냅니다.',out:'전출일이 확정된 뒤에 보냅니다.',solo:'학교장 허가가 난 뒤에 보냅니다.',group:'참가 명단이 확정된 뒤에 보냅니다.'};
+const DEPT=['교무실(전체교사)','기숙사(학생안전부)','행정실','급식소'];
 const FLOW={
+abs:{a:'결석 사유와 기간을 담임교사에게 알림',b:'사유·기간·학생 안전 확인',q:'결석 확인?',n:['보호자에게 즉시 연락','연락이 안 되면 교감에게 보고'],y:'예',p:[['급식 인원 조정'],['급식비 등 정산 여부'],['기숙사생 잔류·귀가 확인'],['출결 확인','교과교사 전달','겹치는 평가 확인']],z:[['결석 중 안전 확인','담임이 학생·보호자와 연락 유지'],['등교 확인·증빙서류 접수','교무실에 알려 출결 처리']]},
 in:{a:'전입 결정을 담임교사에게 알림',b:'신청서류 확인, 교무실에 심의 요청',q:'학교장 허가?',n:['보호자에게 연락','서류 보완·결과 안내'],y:'예',p:[['급식 시작일','알레르기','먹는 끼니'],['전입일','수익자부담 경비','교육비 지원 여부'],['입사일','호실 배정','보호자 연락처'],['학적·자료 요청','교과교사 전달','교감·교장 보고']],z:[['첫 등교 확인','보건·상담 담당에게 유의 사항 전달'],['1주 후 보호자에게 연락','학교생활 적응 상황 안내']]},
 out:{a:'전출 결정을 담임교사에게 알림',b:'사유·희망일·전입 예정교 확인',q:'전출일 확정?',n:['보호자에게 연락','서류 보완·일정 확인'],y:'예',p:[['급식 중지일','끼니 구분'],['전출일','미납금·환불금 정산'],['퇴사일','짐 반출','호실 점검·열쇠'],['교감·교장 보고','성적·세특 마감','학교폭력 사안 확인']],z:[['교무실이 전입교에 연락','나이스 자료 전송, 담당자 연락처 전달'],['전입교 등교 확인','등교하지 않았으면 즉시 교감에게 보고하고 보호자에게 연락']]},
 solo:{a:'담임교사에게 신청서 제출',b:'기간·장소·동행 보호자 확인 후 결재',q:'학교장 허가?',n:['보호자에게 불허 안내','사유 설명, 정상 등교'],y:'예: 보호자에게 허가 통보',p:[['급식 제외 기간','급식 재개'],['체험학습 기간','급식비 정산 여부'],['귀가·귀사 일시','귀가 방법','인계받을 보호자'],['출결 등록','교과교사 전달','겹치는 수행평가']],z:[['체험학습 중 안전 확인','담임이 학칙에 따라 연락 유지'],['등교 확인·보고서 접수','교무실에 알려 출석인정 처리']]},
 group:{a:'담임교사에게 참가 여부·동의서 제출',b:'참가·미참가 명단, 건강 유의 사항 정리',q:'명단 확정?',n:['보호자에게 연락','미제출 동의서 확인'],y:'예: 인솔 책임자에게도 명단 전달',p:[['급식 제외 인원','날짜·끼니'],['참가 인원','경비 납부·환불'],['외박 학생 명단','귀사 예정 시각'],['참가·미참가 명단','수업 교체','미참가 학생 지도']],z:[['출발·도착·귀교 보고','인솔 책임자가 교감에게 시각·인원·이상 유무 전달'],['귀교 인원 확인','담임은 귀가, 사감교사는 귀사 확인']]}};
-const IDS=['me','gr','cl','nm','d1','d2','why'],REQ={me:'담임교사',gr:'학년',cl:'반',nm:'학생 이름',d1:'날짜',d2:'종료일'};
-const trip=()=>S.k==='solo'||S.k==='group';
-let S={n:2,k:'in',v:'msg',f:{},ed:null};
-try{Object.assign(S.f,JSON.parse(localStorage.getItem('move-sender')||'{}'))}catch{}
-if(!S.f.me)try{S.f.me=localStorage.getItem('move-homeroom')||''}catch{}
-const W='일월화수목금토';
-const day=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number),t=new Date(y,m-1,d);return`${m}월 ${d}일(${W[t.getDay()]})`};
-const g=k=>String(S.f[k]??'').trim();
+const AB=['인정결','병결','미인정','기타'];
+const S={k:'abs',v:'msg',f:{ab:'',gr:[],cl:[],rg:'하루'},ed:null};
+const ranged=()=>S.k!=='in'&&S.k!=='out',span=()=>ranged()&&S.f.rg==='기간';
+try{const p=JSON.parse(localStorage.getItem('move-sender')||'{}'),a=x=>(Array.isArray(x)?x:[x]).map(String).filter(v=>['1','2','3'].includes(v)).slice(0,1);S.f.me=p.me||'';S.f.gr=a(p.gr);S.f.cl=a(p.cl)}catch{}
+const W='일월화수목금토',dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const day=s=>{if(!s)return'';const t=dt(s);return`${t.getMonth()+1}월 ${t.getDate()}일(${W[t.getDay()]})`};
+const g=k=>String(S.f[k]??'').trim(),need=(x,l)=>x||`[${l}]`;
+// 토요일과 일요일을 뺀 날짜 수
+function count(){const a=g('d1'),b=span()?g('d2'):a;if(!a||!b||b<a)return null;let n=0;for(const t=dt(a),e=dt(b);t<=e;t.setDate(t.getDate()+1))if(t.getDay()%6)n++;return n}
+const names=()=>g('nm').split(/[,\n]+/).map(x=>x.trim()).filter(Boolean);
 function make(){
- const need=(x,l)=>x||`[${l}]`,k=S.k,a=g('nm').split(/[,\n]+/).map(x=>x.trim()).filter(Boolean);
- const d=need(day(g('d1')),trip()?'시작일':KIND[k]+'일'),e=need(day(g('d2')),'종료일'),p=g('d1')&&g('d1')===g('d2')?d:`${d} ~ ${e}`;
- const who=k==='group'?`${need(g('gr'),'학년')}학년 ${need(g('cl'),'반')}반${a.length?' '+a.length+'명':''}`:`${need(g('gr'),'학년')}학년 ${need(g('cl'),'반')}반 ${need(g('nm'),'이름')}`;
+ const k=S.k,a=names(),c=need([...S.f.gr].sort().join('·'),'학년')+'학년 '+need([...S.f.cl].sort().join('·'),'반')+'반';
+ const n=count(),d=need(day(g('d1')),'날짜'),p=span()?`${need(day(g('d1')),'시작일')} ~ ${need(day(g('d2')),'종료일')}`:d;
+ const when=p+(n==null?'':span()?` (${n}일간, 토·일 제외)`:n?' (1일)':'');
+ const who=k==='group'?c+(a.length?` ${a.length}명`:''):`${c} ${need(g('nm'),'이름')}`,dorm='기숙사생이면 ';
  const T={
- in:[`전입일: ${d}`,[`급식소: ${d}부터 급식 시작`,'행정실: 수익자부담 경비, 교육비 지원 확인','기숙사(기숙사생인 경우): 호실 배정, 사감교사에게 전달','교무실: 학적 등록, 전적교 자료 요청, 교과 담당교사 안내, 교감·교장 보고']],
- out:[`전출일: ${d}`,[`급식소: ${d}까지 급식, 이후 중지`,'행정실: 미납금·환불금 정산','기숙사(기숙사생인 경우): 퇴사, 호실 점검, 사감교사에게 전달','교무실: 성적·세특 마감 안내, 나이스 자료 전송, 교감·교장 보고']],
- solo:[`기간: ${p}`,['급식소: 체험학습 기간 급식 제외','행정실: 급식비 등 정산 여부 확인','기숙사(기숙사생인 경우): 귀가·귀사 확인, 사감교사에게 전달','교무실: 출결 등록, 교과 담당교사 안내']],
- group:[`기간: ${p}`,[`급식소: 체험학습 기간 ${a.length?a.length+'명 ':''}급식 제외`,'행정실: 참가 인원과 경비 확인','기숙사(기숙사생이 있는 경우): 귀사 확인, 사감교사에게 전달','교무실: 수업 교체, 미참가 학생 지도, 교과 담당교사 안내']]}[k];
- return[`[${k==='solo'?'체험학습':KIND[k]} 알림] ${who}`,`- ${T[0]}`,k==='group'&&`- 참가 학생: ${a.length?a.join(', '):'[이름]'}`,!!g('why')&&`- ${k==='group'?'행사·사유':'사유'}: ${g('why')}`,'','[부서별 협조 사항]',...T[1].map(x=>'- '+x),'',`확인 부탁드립니다. 담임 ${need(g('me'),'담임교사')}`].filter(x=>x!==false).join('\n');
+ abs:['결석일: '+when,['출결 확인, 수업·평가 참고',dorm+'잔류·귀가 확인, 사감교사에게 전달','급식비 등 정산 여부 확인','결석 기간 급식 인원 조정']],
+ in:['전입일: '+d,['학적 등록, 전적교 자료 요청, 수업 준비, 교감·교장 보고',dorm+'호실 배정, 사감교사에게 전달','수익자부담 경비, 교육비 지원 확인',`${d}부터 급식 시작`]],
+ out:['전출일: '+d,['성적·세특 마감, 나이스 자료 전송, 교감·교장 보고',dorm+'퇴사, 호실 점검, 사감교사에게 전달','미납금·환불금 정산',`${d}까지 급식, 이후 중지`]],
+ solo:['기간: '+when,['출결 등록, 수업·평가 참고',dorm+'귀가·귀사 확인, 사감교사에게 전달','급식비 등 정산 여부 확인','체험학습 기간 급식 제외']],
+ group:['기간: '+when,['수업 교체, 미참가 학생 지도','참가 기숙사생 귀사 확인, 사감교사에게 전달','참가 인원과 경비 확인',`체험학습 기간 ${a.length?a.length+'명 ':''}급식 제외`]]}[k];
+ const r=[`[${k==='solo'?'체험학습':KIND[k]} 알림] ${who}`,'- '+T[0]];
+ if(k==='abs')r.push('- 결석 사유: '+need(S.f.ab,'결석 사유')+(g('why')?` (${g('why')})`:''));
+ if(k==='group')r.push('- 참가 학생: '+need(a.join(', '),'이름'));
+ if(k!=='abs'&&g('why'))r.push(`- ${k==='group'?'행사·사유':'사유'}: ${g('why')}`);
+ return[...r,'','[부서별 협조 사항]',...T[1].map((x,i)=>`- ${DEPT[i]}: ${x}`),'',`확인 부탁드립니다. 담임 ${need(g('me'),'담임교사')}`].join('\n');
 }
 const fit=()=>{const t=$('#msg');t.style.height='auto';t.style.height=t.scrollHeight+'px'};
-function msg(){$('#msg').value=S.ed??make();$('#edN').hidden=S.ed==null;fit()}
+function msg(){
+ $('#msg').value=S.ed??make();$('#edN').hidden=S.ed==null;fit();
+ const n=count();$('#days').textContent=!ranged()||n==null?'':n?`${S.k==='abs'?'결석 기간':'기간'} ${n}일${span()?' (토·일 제외)':''}`:'토·일요일만 선택되어 0일입니다.';
+}
+const opts=(id,a,type,on,suf='')=>$('#'+id).innerHTML=a.map((v,i)=>`<label for="${id}${i+1}"><input type="${type}" id="${id}${i+1}" name="${id}" value="${v}" ${on(v)?'checked':''}>${v}${suf}</label>`).join('');
 function form(){
- for(const i of IDS)$('#'+i).value=S.f[i]??'';
- const t=trip(),q=S.k==='group';
- $('#d1L').textContent=t?'시작일':KIND[S.k]+'일';$('#d1W').classList.toggle('h',t);$('#d2W').hidden=!t;
- $('#nmL').textContent=q?'참가 학생 이름':'학생 이름';$('#nmH').hidden=!q;$('#whyL').textContent=q?'행사명·사유':'사유';$('#when').textContent=WHEN[S.k];
+ opts('ab',AB,'radio',v=>S.f.ab===v);opts('gr',['1','2','3'],'checkbox',v=>S.f.gr.includes(v),'학년');opts('cl',['1','2','3'],'checkbox',v=>S.f.cl.includes(v),'반');opts('rg',['하루','기간'],'radio',v=>S.f.rg===v);
+ for(const i of['me','nm','d1','d2','why'])$('#'+i).value=S.f[i]??'';
+ const r=ranged(),s=span(),q=S.k==='group';
+ $('#abW').hidden=S.k!=='abs';$('#rgW').hidden=!r;$('#d1L').textContent=r?(s?'시작일':'날짜 선택'):KIND[S.k]+'일';$('#d1B').hidden=r;$('#d1W').classList.toggle('h',s);$('#d2W').hidden=!s;
+ $('#nmL').textContent=q?'참가 학생 이름':'학생 이름';$('#nmH').hidden=!q;$('#whyL').textContent=q?'행사명·사유':S.k==='abs'?'사유 설명':'사유';
+ $('#whyH').textContent='모든 부서가 함께 봅니다. '+(S.k==='abs'?'병명 같은 ':'')+'민감한 내용은 적지 마세요.';$('#when').textContent=WHEN[S.k];
 }
 function flow(){
  const F=FLOW[S.k],box=(a,c='')=>`<div class="bx ${c}"><strong>${a[0]}</strong><span>${a[1]}</span></div>`,dn='<div class="dn"></div>';
  $('#ft').textContent=KIND[S.k]+' 연락 순서';
- $('#flow').innerHTML=box(['학생·보호자',F.a])+dn+box(['담임교사 접수',F.b],'m')+dn+`<div class="q"><b>${F.q}</b><i>아니오</i>${box(F.n)}</div><div class="yes">${F.y}</div>`+dn+`<div class="four">${F.p.map((p,i)=>`<div><strong>${['급식소','행정실','기숙사 담당교사','교무실'][i]}</strong>${p.join('<br>')}</div>`).join('')}<div class="w"><strong>사감교사</strong>기숙사 담당교사가 이어서 전달</div></div>`+F.z.map(z=>dn+box(z)).join('');
+ $('#flow').innerHTML=box(['학생·보호자',F.a])+dn+box(['담임교사 접수',F.b],'m')+dn+`<div class="q"><b>${F.q}</b><i>아니오</i>${box(F.n)}</div><div class="yes">${F.y}</div>`+dn+`<div class="four">${DEPT.map((d,i)=>`<div><strong>${d.replace('(','<br>(')}</strong>${F.p[[3,2,1,0][i]].join('<br>')}</div>`).join('')}<div class="w"><strong>사감교사</strong>기숙사 담당교사가 이어서 전달</div></div>`+F.z.map(z=>dn+box(z)).join('');
 }
 function all(){
  $('#kinds').innerHTML=Object.entries(KIND).map(([k,t])=>`<button type="button" data-kind="${k}" aria-pressed="${k===S.k}">${t.replace(' ','<br>')}</button>`).join('');
  for(const x of['msg','flow'])$('#v-'+x).hidden=x!==S.v;
- $$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===S.v));form();flow();msg();$('#main').scrollTop=0}
+ $$('[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===S.v));form();flow();msg();$('#main').scrollTop=0}
 let tt;const toast=s=>{const t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2400)};
-$('#kinds').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.k=b.dataset.kind;S.ed=null;all()}});
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.v=b.dataset.v;all()}});
+$('#kinds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.k=b.dataset.kind;S.ed=null;if(S.k!=='group'){S.f.gr=S.f.gr.slice(0,1);S.f.cl=S.f.cl.slice(0,1)}all()});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){S.v=b.dataset.v;all()}});
 $('#form').addEventListener('submit',e=>e.preventDefault());
-const onIn=e=>{const i=e.target.id;if(!IDS.includes(i)||S.f[i]===e.target.value)return;S.f[i]=e.target.value;S.ed=null;msg();
- if(i==='me'||i==='gr'||i==='cl')try{localStorage.setItem('move-sender',JSON.stringify({me:S.f.me,gr:S.f.gr,cl:S.f.cl}))}catch{}};
-$('#form').addEventListener('input',onIn);$('#form').addEventListener('change',onIn);
+const save=()=>{try{localStorage.setItem('move-sender',JSON.stringify({me:S.f.me,gr:S.f.gr,cl:S.f.cl}))}catch{}};
+$('#form').addEventListener('input',e=>{const t=e.target,n=t.name;S.ed=null;
+ if(n==='gr'||n==='cl'){S.f[n]=t.checked?(S.k==='group'?[...S.f[n],t.value]:[t.value]):S.f[n].filter(v=>v!==t.value);$$(`[name=${n}]`).forEach(x=>x.checked=S.f[n].includes(x.value));save()}
+ else if(n==='ab')S.f.ab=t.value;
+ else if(n==='rg'){S.f.rg=t.value;form();$('#rg'+(t.value==='기간'?2:1)).focus()}
+ else{S.f[t.id]=t.value;if(t.id==='me')save()}
+ msg()});
 $('#msg').addEventListener('input',e=>{S.ed=e.target.value;$('#edN').hidden=false;fit()});
 $('#re').addEventListener('click',()=>{S.ed=null;msg()});
 const ready=()=>{
- const m=IDS.find(i=>REQ[i]&&(i!=='d2'||trip())&&!g(i));
- if(m){toast(REQ[m]+' 항목을 입력하세요.');$('#'+m).focus();return false}
- if(trip()&&g('d2')<g('d1')){toast('종료일이 시작일보다 빠릅니다.');$('#d2').focus();return false}
+ const m=[['ab1',S.k!=='abs'||S.f.ab,'결석 사유'],['me',g('me'),'담임교사'],['gr1',S.f.gr.length,'학년'],['cl1',S.f.cl.length,'학반'],['nm',names().length,'학생 이름'],['d1',g('d1'),'날짜'],['d2',!span()||g('d2'),'종료일']].find(x=>!x[1]);
+ if(m){toast(m[2]+' 항목을 입력하세요.');$('#'+m[0]).focus();return false}
+ if(span()&&g('d2')<g('d1')){toast('종료일이 시작일보다 빠릅니다.');$('#d2').focus();return false}
+ if(S.k==='abs'&&!count()){toast('토·일요일만 선택되어 있습니다.');$('#d1').focus();return false}
  return true};
 async function copy(){const t=$('#msg');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch{t.focus();t.select();try{ok=document.execCommand('copy')}catch{}}
  toast(ok?'복사했습니다. 카톡이나 문자에 붙여 넣으세요.':'문구를 선택했습니다. 길게 눌러 복사하세요.')}
 $('#cp').addEventListener('click',()=>{if(ready())copy()});
-if(navigator.share)$('#sh').hidden=false;
-if(matchMedia('(pointer:coarse)').matches)$('#sms').hidden=false;
+const own=window.top===window;
+if(own&&navigator.share)$('#sh').hidden=false;
+if(own&&matchMedia('(pointer:coarse)').matches)$('#sms').hidden=false;
 $('#sh').addEventListener('click',async()=>{if(!ready())return;try{await navigator.share({text:$('#msg').value})}catch(e){if(e.name!=='AbortError')copy()}});
 $('#sms').addEventListener('click',()=>{if(ready())location.href='sms:?&body='+encodeURIComponent($('#msg').value)});
-$('#reset').addEventListener('click',()=>{const{me,gr,cl}=S.f;S.f={me,gr,cl};S.ed=null;S.v='msg';all();toast('이름, 날짜, 사유를 지웠습니다.')});
+$('#reset').addEventListener('click',()=>{const{me,gr,cl}=S.f;S.f={me,gr,cl,ab:'',rg:'하루'};S.ed=null;S.v='msg';all();toast('이름, 날짜, 사유를 지웠습니다.')});
 window.addEventListener('resize',fit);
 all();
 }

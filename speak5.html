@@ -43,14 +43,24 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-
 <header class="w top"><div><h1>말을 해</h1><p>하루 5문장, 소리 내어 말하기</p></div>
 <div class="st"><b class="j" id="streak"></b><ul class="wk" id="week"></ul></div></header>
 <style>
-#add{padding-bottom:14px}#add button,#add a{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;background:var(--ink);color:var(--bg);border-radius:14px;text-decoration:none;font-size:18px}
+#lang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:sticky;top:0;z-index:3;background:var(--bg);padding-block:4px 10px}
+#lang button{background:var(--soft);display:grid;gap:1px;padding:7px 4px;min-height:56px;line-height:1.25;border-radius:16px}#lang small{font-size:13px;color:var(--mute)}
+#lang [aria-pressed=true]{background:var(--c);color:var(--t)}#lang [aria-pressed=true] small{color:inherit}
+#home{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.lvs button{white-space:nowrap;padding-inline:4px!important}.band .w{grid-template-columns:clamp(92px,27vw,150px) minmax(0,1fr);padding-block:22px}.band svg.face{width:100%}.band h2{font-size:29px}
+#nav{position:fixed;inset:auto 0 0;z-index:4;background:var(--bg);border-top:2px solid var(--soft);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+#nav button{display:grid;justify-items:center;gap:2px;padding:9px 4px 8px;border-radius:0;font-size:14px;color:var(--mute);line-height:1.2}#nav svg{width:25px}#nav [aria-pressed=true]{color:var(--ink);font-weight:700}#nav [aria-pressed=true] svg{stroke-width:2.8}
+#five{padding-block:22px 6px}#five h2{font-size:22px;margin-bottom:6px}
+</style>
+<nav class="w" id="lang" aria-label="언어 고르기"></nav>
+<div id="today"><div id="bands"></div><style>
+#add{padding-block:14px 0}#home>#add{padding-block:0 14px}#home>#add a{background:var(--ink);color:var(--bg)}#add button,#add a{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;background:var(--soft);border-radius:14px;color:inherit;text-decoration:none;font-size:18px}
 #add svg{width:22px}#how{margin:10px 0 0;font-size:16px}
 </style>
-<div class="w" id="add" hidden><button class="j" id="inst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM12 8v7M9 12l3 3 3-3"/></svg>홈 화면에 추가</button><a class="j" id="ext" hidden>Chrome으로 열기</a><p id="how" role="status"></p></div>
-<div id="bands"></div>
+<div class="w" id="add" hidden><button class="j" id="inst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM12 8v7M9 12l3 3 3-3"/></svg>홈 화면에 추가</button><a class="j" id="ext" hidden>Chrome으로 열기</a><p id="how" role="status"></p></div><section class="w" id="five"></section></div>
 <style>
 .spd{display:flex;align-items:center;gap:6px;max-width:440px}.spd span,.spd output{flex:none;font-size:15px}.spd output{min-width:3.2em;text-align:right;font-weight:700}.spd input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}.spd button{background:var(--soft);width:44px;padding:0;font-size:22px;line-height:1;flex:none}
-.lib .spd{margin-bottom:14px}.lib{padding-block:30px 60px}.lib h2{font-size:26px}
+.lib .spd{margin-bottom:14px}.lib{padding-block:16px 40px}.lib h2{font-size:26px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tabs button{background:var(--soft)}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 details{border-top:2px solid var(--soft)}summary{min-height:52px;display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 summary .j{font-size:19px;flex:1}summary span:last-child{color:var(--mute);font-size:15px}
@@ -59,13 +69,17 @@ summary .j{font-size:19px;flex:1}summary span:last-child{color:var(--mute);font-
 .ic{padding:0;width:44px;display:grid;place-items:center}.ic svg{width:24px}
 .on .star{fill:currentColor}.start{background:var(--ink);color:var(--bg);margin:6px 0 18px}
 </style>
-<section class="w lib"><h2>전체 문장</h2><div class="tabs" id="tabs"></div><div class="tabs" id="lvt" role="group" aria-label="수준"></div><div class="spd"></div><div id="list"></div></section>
+<section class="w lib" id="lib"><h2 id="lh"></h2><div class="tabs" id="lvt" role="group" aria-label="수준"></div><div class="spd"></div><div id="list"></div></section>
+<nav id="nav" aria-label="화면 고르기"></nav>
 </main>
 
 <main id="play" hidden>
 <style>
 #play{min-height:100vh;min-height:100dvh;background:var(--c);color:var(--t);display:flex;flex-direction:column}
 .bar{display:flex;align-items:center;gap:10px;padding-block:8px;width:100%}.bar .dots{flex:1;margin:0}.bar .dots i{max-width:none}.bar .cur{background:color-mix(in srgb,var(--t) 45%,transparent)}
+#pl{width:100%;display:flex;gap:8px;padding-block:0 12px}#pl button{flex:1;white-space:nowrap;border:2px solid var(--t);min-height:44px;padding:4px}#pl [aria-pressed=true]{background:var(--t);color:var(--c)}.ja #pl [aria-pressed=true]{color:#ffd75e}
+#pd button{flex:1;min-height:44px;padding:0;display:flex;align-items:center}#pd i{width:100%}
+#prev{background:var(--soft);min-height:56px}#go2{display:flex;gap:8px}#go2 .main{flex:1;width:auto}#go2 .skip{background:var(--soft)!important;color:var(--ink)}
 #pf{flex:none}.hd{display:flex;align-items:center;gap:14px;width:100%;padding-block:2px 12px}.hd svg{width:92px;flex:none}.hd h2{font-size:25px}.hd p{margin:0 0 4px;font-size:15px}
 .sheet{flex:1;background:var(--bg);color:var(--ink);border-radius:26px 26px 0 0;padding-block:20px 30px}
 .sheet .w{display:flex;flex-direction:column;gap:14px;max-width:640px}
@@ -85,6 +99,7 @@ summary .j{font-size:19px;flex:1}summary span:last-child{color:var(--mute);font-
 .big{font-size:60px}
 </style>
 <div class="w bar"><button class="ic" id="quit" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="dots" id="pd"></div></div>
+<div class="w" id="pl" role="group" aria-label="같은 문장을 다른 언어로"></div>
 <div class="w hd"><span id="pf"></span><div><p id="un"></p><h2 id="ko"></h2></div></div>
 <div class="sheet"><div class="w" id="q">
 <div id="words"><p id="tx"></p><p id="rd"></p><p id="hg"></p></div>
@@ -93,7 +108,7 @@ summary .j{font-size:19px;flex:1}summary span:last-child{color:var(--mute);font-
 <button id="mic" class="j"></button>
 <div id="self" hidden><p id="why"></p><div class="r"><button data-s="ok">잘 말했어요</button><button data-s="so">조금 어려워요</button></div></div>
 <div id="fb" role="status"></div>
-<div class="r"><button id="next" class="main j" hidden>다음 문장</button></div>
+<div id="go2"><button id="prev">이전</button><button id="next" class="main j">다음 문장</button></div>
 <button class="link" id="noscore">채점 없이 따라 말하기</button>
 </div><div class="w" id="end" hidden></div></div>
 </main>
@@ -434,40 +449,48 @@ function pick(l){const b=B[lvOf(l)],i=b.find(i=>!full(S.u[l][i]));if(i!=null)ret
 function home(){const t=day();let n=0,o=(S.days[t]||0)>=5?0:-1;while((S.days[day(o)]||0)>=5){n++;o--}
  $('streak').textContent=n?`${n}일 연속`:'오늘 첫날';
  $('week').innerHTML=[-6,-5,-4,-3,-2,-1,0].map(o=>{const d=new Date();d.setDate(d.getDate()+o);const y=(S.days[day(o)]||0)>=5;return`<li class="${y?'on':''}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일 ${y?'완료':'미완료'}">${'일월화수목금토'[d.getDay()]}</li>`}).join('');
- $('bands').innerHTML=K.map(l=>{const v=lvOf(l),b=B[v],dn=b.find(i=>S.u[l][i]?.d==t&&full(S.u[l][i])),i=pick(l),all=b.every(i=>full(S.u[l][i])),c=dn!=null?5:all?0:cnt(S.u[l][i]);
-  return`<section class="band ${l}" aria-label="${L[l].n}"><div class="w">${face(l)}<div><span class="j" lang="${L[l].c}">${L[l].hi}</span><small>${L[l].n} · ${dn!=null?'오늘 5문장 완료':(all?'복습: ':`${i-b[0]+1}일차 `)+U[i].n}</small><span class="dots">${[0,1,2,3,4].map(k=>`<i class="${k<c?'f':''}"></i>`).join('')}</span><div class="lvs" role="group" aria-label="${L[l].n} 수준">${LV.map((n,k)=>`<button data-v="${k}" data-l="${l}" aria-pressed="${k==v}">${n}</button>`).join('')}</div><button class="go j" data-l="${l}">${dn!=null?'5문장 더':c?'이어서 말하기':'말하기 시작'}</button></div></div></section>`}).join('');list()}
-$('bands').onclick=e=>{const b=e.target.closest('[data-l]');if(b){const l=b.dataset.l;if(b.dataset.v!=null){S.lv[l]={v:+b.dataset.v,t:Date.now()};save();if(tab!='star')tab=l;$('list').innerHTML='';home()}else open(l,pick(l))}};
-let tab='en';
+ document.documentElement.style.setProperty('--hc','');$('home').className=tab;
+ $('lang').innerHTML=K.map(l=>{const b=B[lvOf(l)],ok=b.some(i=>S.u[l][i]?.d==t&&full(S.u[l][i])),i=pick(l),c=ok?5:b.every(i=>full(S.u[l][i]))?0:cnt(S.u[l][i]);return`<button class="${l}" data-l="${l}" aria-pressed="${l==tab}"><span class="j">${L[l].n}</span><small>${ok?'오늘 완료':`오늘 ${c}/5`}</small></button>`}).join('');
+ const l=tab,v=lvOf(l),b=B[v],dn=b.find(i=>S.u[l][i]?.d==t&&full(S.u[l][i])),i=pick(l),all=b.every(i=>full(S.u[l][i])),c=dn!=null?5:all?0:cnt(S.u[l][i]);
+ $('bands').innerHTML=`<section class="band ${l}"><div class="w">${face(l)}<div><small>${dn!=null?'오늘 5문장 완료! 다음은':all?'복습':`${i-b[0]+1}일차`}</small><h2>${U[i].n}</h2><span class="dots">${[0,1,2,3,4].map(k=>`<i class="${k<c?'f':''}"></i>`).join('')}</span><div class="lvs" role="group" aria-label="수준">${LV.map((n,k)=>`<button data-v="${k}" aria-pressed="${k==v}">${n}</button>`).join('')}</div><button class="go j" data-go="1">${dn!=null?'5문장 더':c?'이어서 말하기':'말하기 시작'}</button></div></div></section>`;
+ $('five').innerHTML=`<h2>${U[i].n}, 5문장 미리 듣기</h2>`+U[i].s.map((_,k)=>row(l,i,k)).join('');
+ $('nav').innerHTML=[['today','오늘','<path d="M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/>'],['lib','전체 문장','<path d="M5 6h14M5 12h14M5 18h9"/>'],['star','즐겨찾기','<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>']].map(([v,n,p])=>`<button data-w="${v}" aria-pressed="${v==view}">${svg(p)}${n}</button>`).join('');
+ $('today').hidden=view!='today';if($('add'))$('add').style.display=view=='today'?'':'none';$('lib').hidden=view=='today';list()}
+const setLv=v=>{S.lv[tab]={v,t:Date.now()};save();$('list').innerHTML='';home()};
+$('lang').onclick=e=>{const b=e.target.closest('[data-l]');if(b){hush();tab=b.dataset.l;try{localStorage.setItem(KEY+'cur',tab)}catch{}$('list').innerHTML='';home()}};
+$('nav').onclick=e=>{const b=e.target.closest('[data-w]');if(b){hush();view=b.dataset.w;$('list').innerHTML='';home();scrollTo(0,0)}};
+$('bands').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.v!=null?setLv(+b.dataset.v):open(tab,pick(tab))};
+let tab='en',view='today';try{const c=localStorage.getItem(KEY+'cur');if(L[c])tab=c}catch{}
 const ruby=(l,x,g)=>{let i=0;return x[l][3].map(([t,p])=>`<span class="rb"><i aria-hidden="true">${p}</i><span>${[...t].map(c=>{if(!g||!cs(c).length)return esc(c);const y=g.m.has(i++)||g.p>=95;return`<span class="${y?'y':'n'}">${esc(c)}</span>`}).join('')}</span></span>`).join('')};
 const row=(l,i,k)=>{const x=U[i].s[k],id=l+i+'-'+k,on=S.star[id]?.on;return`<div class="row"><div><p class="t" lang="${L[l].c}">${x[l][3]?ruby(l,x):x[l][0]}</p>${x[l][2]?`<p class="k">${x[l][2]}</p>`:''}<p class="k">${x.ko}</p></div><button class="ic" data-say="${l},${i},${k}" aria-label="듣기">${SPK}</button><button class="ic ${on?'on':''}" data-star="${id}" aria-pressed="${!!on}" aria-label="즐겨찾기">${STAR}</button></div>`};
 function list(){const op=new Set([...$('list').querySelectorAll('details[open]')].map(d=>d.dataset.i));
- $('tabs').innerHTML=[...K.map(l=>[l,L[l].n]),['star','즐겨찾기']].map(([v,n])=>`<button data-t="${v}" aria-pressed="${v==tab}">${n}</button>`).join('');
- $('lvt').hidden=tab=='star';if(tab!='star')$('lvt').innerHTML=LV.map((n,k)=>`<button data-v="${k}" aria-pressed="${k==lvOf(tab)}">${n}</button>`).join('');
- if(tab=='star'){const a=Object.keys(S.star).filter(i=>S.star[i].on).map(i=>/^(..)(\d+)-(\d)$/.exec(i)).filter(Boolean);$('list').innerHTML=a.length?a.map(m=>row(m[1],+m[2],+m[3])).join(''):'<p>어려운 문장에 별을 누르면 여기에 모입니다.</p>';return}
+ const star=view=='star';$('lh').textContent=star?`${L[tab].n} 즐겨찾기`:`${L[tab].n} 전체 문장`;$('lvt').hidden=star;
+ if(!star)$('lvt').innerHTML=LV.map((n,k)=>`<button data-v="${k}" aria-pressed="${k==lvOf(tab)}">${n}</button>`).join('');
+ if(star){const a=Object.keys(S.star).filter(i=>S.star[i].on).map(i=>/^(..)(\d+)-(\d)$/.exec(i)).filter(m=>m&&m[1]==tab);$('list').innerHTML=a.length?a.map(m=>row(m[1],+m[2],+m[3])).join(''):'<p>어려운 문장에 별을 누르면 여기에 모입니다.</p>';return}
  $('list').innerHTML=B[lvOf(tab)].map((i,q)=>{const u=U[i],e=S.u[tab][i],a=full(e)?avg(e):null;return`<details data-i="${i}" ${op.has(''+i)?'open':''}><summary><span class="j">${q+1}. ${u.n}</span><span>${full(e)?(a==null?'완료':a+'점'):cnt(e)?cnt(e)+'/5':''}</span></summary>${u.s.map((_,k)=>row(tab,i,k)).join('')}<button class="start" data-go="${i}">이 5문장 말하기</button></details>`}).join('')}
-$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;$('list').innerHTML='';list()}};
-$('lvt').onclick=e=>{const b=e.target.closest('[data-v]');if(b){S.lv[tab]={v:+b.dataset.v,t:Date.now()};save();$('list').innerHTML='';home()}};
-$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+$('lvt').onclick=e=>{const b=e.target.closest('[data-v]');if(b)setLv(+b.dataset.v)};
+$('five').onclick=$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.say){const[l,i,k]=d.say.split(',');say(l,U[i].s[k][l][0])}
- else if(d.star){S.star[d.star]={on:!S.star[d.star]?.on,t:Date.now()};save();list()}
+ else if(d.star){S.star[d.star]={on:!S.star[d.star]?.on,t:Date.now()};save();home()}
  else if(d.go)open(tab,+d.go)};
 
 /* 연습 */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let l,u,k,run=[],self=!SR,rec=null,hid=false,why=SR?'':'이 화면에서는 음성 채점이 안 돼요. Chrome에서 열면 점수가 나옵니다.';
 const pos=v=>{try{v?localStorage.setItem(KEY+'pos',JSON.stringify(v)):localStorage.removeItem(KEY+'pos')}catch{}};
-function open(a,b,at,r){l=a;u=b;const e=S.u[l][u];run=r||(e&&!full(e)?[...e.s]:[null,null,null,null,null]);k=at??Math.max(0,run.indexOf(null));
+function open(a,b,at,r){tab=l=a;u=b;const e=S.u[l][u];run=r||(e&&!full(e)?[...e.s]:[null,null,null,null,null]);k=at??Math.max(0,run.indexOf(null));
  $('home').hidden=true;$('play').hidden=false;$('play').className=l;$('q').hidden=false;$('end').hidden=true;$('pf').innerHTML=face(l);scrollTo(0,0);show(true)}
-function dots(){$('pd').innerHTML=run.map((v,i)=>`<i class="${v!=null?'f':i==k?'cur':''}"></i>`).join('')}
+function dots(){$('pd').innerHTML=run.map((v,i)=>`<button data-k="${i}" aria-label="${i+1}번 문장${v!=null?' 완료':''}" ${i==k?'aria-current="step"':''}><i class="${v!=null?'f':i==k?'cur':''}"></i></button>`).join('')}
 function words(g){const x=U[u].s[k][l];$('tx').lang=L[l].c;$('tx').innerHTML=x[3]?ruby(l,U[u].s[k],g?.p>=0&&g):paint(l,x[0],g);$('rd').textContent=l=='ja'?x[1]:'';$('rd').lang='ja';$('rd').hidden=l!='ja'||x[1]==x[0];$('hg').textContent=x[2]||'';$('hg').hidden=!x[2]}
 function cover(){$('words').className=hid?'hid':'';$('words').setAttribute('aria-hidden',hid);$('hide').textContent=hid?'문장 보기':'가리고 말하기';$('hide').setAttribute('aria-pressed',hid)}
 function mode(){$('self').hidden=!self;$('mic').hidden=self;$('why').textContent=(why?why+' ':'')+'듣고 소리 내어 말한 뒤 골라 주세요.';$('noscore').textContent=self?'마이크로 채점하기':'채점 없이 따라 말하기';$('noscore').hidden=!SR}
-function show(auto){stop();$('un').textContent=`${L[l].n} ${LV[U[u].v]} · ${U[u].n} ${k+1}/5`;$('ko').textContent=U[u].s[k].ko;words();$('fb').innerHTML='';$('next').hidden=run[k]==null;$('next').textContent=k<4?'다음 문장':'결과 보기';dots();cover();mode();micUI();pos({l,u,k,run,t:Date.now()});if(auto&&!hid)say(l,U[u].s[k][l][0])}
+const nx=()=>{const d=run[k]!=null;$('next').className='main j'+(d?'':' skip');$('next').textContent=k<4?(d?'다음 문장':'건너뛰기'):'결과 보기'};
+function show(auto){stop();$('un').textContent=`${L[l].n} ${LV[U[u].v]} · ${U[u].n} ${k+1}/5`;$('ko').textContent=U[u].s[k].ko;words();$('fb').innerHTML='';nx();$('prev').hidden=!k;$('pl').innerHTML=K.map(x=>`<button data-l="${x}" aria-pressed="${x==l}">${L[x].n}</button>`).join('');dots();cover();mode();micUI();pos({l,u,k,run,t:Date.now()});if(auto&&!hid)say(l,U[u].s[k][l][0])}
 function micUI(){$('mic').classList.toggle('live',!!rec);$('mic').innerHTML=MIC+(rec?'듣고 있어요 (누르면 끝)':'눌러서 말하기')}
 function put(p){const first=run[k]==null;run[k]=mx(run[k],p);const e=S.u[l][u]||{s:[null,null,null,null,null],d:null};e.s=e.s.map((v,i)=>i==k?mx(v,run[k]):v);S.u[l][u]=e;
  if(first){const t=day();S.days[t]=(S.days[t]||0)+1}
  if(run.every(v=>v!=null)&&full(e))e.d=day();
- save();dots();$('next').hidden=false;pos({l,u,k,run,t:Date.now()})}
+ save();dots();nx();pos({l,u,k,run,t:Date.now()})}
 function stop(){if(rec){const r=rec;rec=null;r.onend=r.onresult=r.onerror=null;try{r.abort()}catch{}}}
 let zc=0;   /* 중국어 인식 이름: zh-CN이 안 되는 기기에서는 cmn-Hans-CN으로 바꿔 본다 */
 const help=()=>{$('self').hidden=false;$('why').textContent='채점이 잘 안 되면, 듣고 따라 말한 뒤 직접 골라도 다음으로 갈 수 있어요.'};
@@ -486,17 +509,20 @@ $('hear').innerHTML=SPK+'듣기';
 $('hear').onclick=()=>{stop();micUI();say(l,U[u].s[k][l][0])};$('slow').onclick=()=>{stop();micUI();say(l,U[u].s[k][l][0],1)};
 $('hide').onclick=()=>{hid=!hid;if(hid)words();cover()};
 $('noscore').onclick=()=>{stop();hush();self=!self;why='';mode();micUI()};
+$('prev').onclick=()=>{if(k){k--;show(true)}};
+$('pd').onclick=e=>{const b=e.target.closest('[data-k]');if(b&&!$('q').hidden){k=+b.dataset.k;show(true)}};
+$('pl').onclick=e=>{const b=e.target.closest('[data-l]');if(!b||b.dataset.l==l&&!$('q').hidden)return;hush();stop();const n=b.dataset.l,e2=S.u[n][u];tab=n;try{localStorage.setItem(KEY+'cur',n)}catch{}open(n,u,$('q').hidden?0:k,e2&&!full(e2)?[...e2.s]:null)};
 $('next').onclick=()=>{hush();stop();if(k<4){k++;show(true)}else finish()};
-function finish(){pos();$('q').hidden=true;$('end').hidden=false;const a=avg({s:run}),nx=K.find(x=>x!=l&&!Object.values(S.u[x]).some(e=>e.d==day()&&full(e)));$('un').textContent=`${L[l].n} ${LV[U[u].v]} · ${U[u].n}`;$('ko').textContent='5문장을 모두 말했어요';
- $('end').innerHTML=`<p class="j big" style="margin:0">${a==null?'완료':a+'점'}</p><ul class="res">${U[u].s.map((x,i)=>`<li><span lang="${L[l].c}">${x[l][0]}</span><b>${run[i]<0?'직접 확인':run[i]+'점'}</b></li>`).join('')}</ul><div class="r">${nx?`<button class="main j" data-n="${nx}">${L[nx].n}도 말하기</button>`:''}<button data-a="1">다시 연습</button><button data-h="1">처음으로</button></div>`;scrollTo(0,0)}
-$('end').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.n)open(d.n,pick(d.n));else if(d.a)open(l,u,0,[null,null,null,null,null]);else close()};
+function finish(){pos();$('q').hidden=true;$('end').hidden=false;const a=avg({s:run}),nl=K.find(x=>x!=l&&!Object.values(S.u[x]).some(e=>e.d==day()&&full(e)));$('un').textContent=`${L[l].n} ${LV[U[u].v]} · ${U[u].n}`;$('ko').textContent=run.every(v=>v!=null)?'5문장을 모두 말했어요':`${run.filter(v=>v!=null).length}문장을 말했어요`;
+ $('end').innerHTML=`<p class="j big" style="margin:0">${a==null?'완료':a+'점'}</p><ul class="res">${U[u].s.map((x,i)=>`<li><span lang="${L[l].c}">${x[l][0]}</span><b>${run[i]==null?'건너뜀':run[i]<0?'직접 확인':run[i]+'점'}</b></li>`).join('')}</ul><div class="r">${nl?`<button class="main j" data-n="${nl}">${L[nl].n}도 말하기</button>`:''}<button data-a="1">다시 연습</button><button data-h="1">처음으로</button></div>`;scrollTo(0,0)}
+$('end').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.n){tab=d.n;try{localStorage.setItem(KEY+'cur',tab)}catch{}open(d.n,pick(d.n))}else if(d.a)open(l,u,0,[null,null,null,null,null]);else close()};
 function close(){hush();stop();pos();$('play').hidden=true;$('home').hidden=false;home();scrollTo(0,0)}
 $('quit').onclick=close;
 addEventListener('pagehide',()=>{hush();stop()});
 setSpd(spd);home();
 /* 홈 화면에 추가. 카카오톡 안의 창에서는 설치와 마이크가 안 되므로 바깥 브라우저로 보낸다 */
 {const ua=navigator.userAgent,app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;let ask=null;
- if(/KAKAOTALK/i.test(ua)){$('add').hidden=false;$('inst').hidden=true;$('ext').hidden=false;$('ext').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0]);$('how').textContent='카카오톡 안에서는 마이크 채점이 안 돼요. Chrome에서 열어 주세요.'}
+ if(/KAKAOTALK/i.test(ua)){$('add').hidden=false;$('lang').before($('add'));$('inst').hidden=true;$('ext').hidden=false;$('ext').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0]);$('how').textContent='카카오톡 안에서는 마이크 채점이 안 돼요. Chrome에서 열어 주세요.'}
  else if(!app)$('add').hidden=false;
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
  addEventListener('appinstalled',()=>{$('add').hidden=true});

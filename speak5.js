@@ -227,7 +227,7 @@ $('to').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const 
 let tr=null;$('tm').onclick=()=>{if(tr){tr.stop();return}hush();const r=new SR;r.lang='ko-KR';r.interimResults=true;r.onresult=e=>{$('ti').value=[...e.results].map(x=>x[0].transcript).join(' ');det()};r.onerror=e=>{if(e.error!='aborted')note(/not-allowed/.test(e.error)?'마이크를 허용해 주세요.':'소리를 듣지 못했어요. 다시 눌러 주세요.')};r.onend=()=>{tr=null;$('tm').textContent='말로 쓰기';if($('ti').value.trim())trGo()};tr=r;try{r.start();$('tm').textContent='한국어로 말하세요 (누르면 끝)'}catch{tr=null}};
 
 /* 오프라인 저장: 앱과 지금 언어의 음성을 기기에 담아 둔다 */
-if('serviceWorker'in navigator&&'caches'in window){navigator.serviceWorker.register('speak5-sw.js').catch(()=>{});$('off').hidden=false;let busy=0;
+if('serviceWorker'in navigator&&'caches'in window){navigator.serviceWorker.register('speak5-sw.js').then(()=>{$('off').hidden=false}).catch(()=>{});let busy=0;
  $('offb').onclick=async()=>{if(busy){busy=2;return}const l=tab;busy=1;$('offb').textContent='멈추기';try{const c=await caches.open('speak5-v7'),u=['speak5.html','speak5.js?v=7','speak5-icon.png'];if(l!='en'){X.forEach(x=>u.push(sf(l,x.i)));W.forEach(x=>u.push(wf(l,x.i)))}
   let n=0,bad=0;const one=async()=>{while(u.length&&busy==1){const f=u.shift();try{if(!await c.match(f)){const r=await fetch(f);if(!r.ok)throw 0;await c.put(f,r)}}catch{bad++}n++;if(n%10==0||!u.length)$('offs').textContent=`${L[l].n} 저장 중 ${n}개, 남은 파일 ${u.length}개`}};await Promise.all([1,2,3,4,5,6].map(one));
   $('offs').textContent=busy==2?'저장을 멈췄어요. 다시 누르면 이어서 저장합니다.':bad?`${bad}개를 저장하지 못했어요. 다시 누르면 이어서 저장합니다.`:`${L[l].n} 저장 완료. 인터넷 없이도 듣고 볼 수 있어요.`}catch{$('offs').textContent='이 기기에는 저장하지 못했어요. 저장 공간을 확인해 주세요.'}busy=0;$('offb').textContent='이 언어 저장하기'}}

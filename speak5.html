@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>말을 해, 하루 5문장</title>
+<meta name="claude:search" content="하루 5문장씩 영어, 중국어, 일본어를 초급·중급·고급 수준별로 소리 내어 연습하는 말하기 앱. 재생 속도를 조절할 수 있다. 원어 발음을 듣고 따라 말하면 음성 인식으로 점수를 매기고, 연속 학습일과 진도를 기록한다. 파랑, 빨강, 노랑 띠마다 말하는 얼굴이 있는 화면. 듀오링고 같은 외국어 회화, 섀도잉, speaking practice app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15141a);--ink:light-dark(#17151f,#f5f2ea);--soft:light-dark(#f1eee6,#24222c);--mute:light-dark(#5d5966,#b3aebd);--ok:light-dark(#0b7a43,#5fdc97);--no:light-dark(#c22a12,#ff8f78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,.j{font-family:Jua,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;padding:8px 14px;border-radius:14px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.en{--c:#2447e8;--t:#fff}.zh{--c:#d4351c;--t:#fff}.ja{--c:#ffc629;--t:#221a00}
+.w{max-width:860px;margin:auto;padding-inline:18px}
+.face .m{transform-origin:50px 62px}.talk .m{animation:m .28s infinite alternate}
+@keyframes m{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main id="home">
+<style>
+.top{display:flex;justify-content:space-between;align-items:end;gap:14px;padding-block:18px 16px}
+.top h1{font-size:36px}.top p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.wk{display:flex;gap:5px;list-style:none;margin:6px 0 0;padding:0}
+.wk li{width:24px;height:24px;border-radius:50%;background:var(--soft);font-size:13px;display:grid;place-items:center;color:var(--mute)}
+.wk .on{background:var(--ink);color:var(--bg)}
+.st{text-align:right;flex:none}.st b{font-size:22px}
+.band{background:var(--c);color:var(--t)}.band button:focus-visible{outline-color:var(--t)}
+.lvs{display:flex;gap:6px;margin:0 0 8px}.lvs button{border:2px solid var(--t);padding:4px 12px;font-size:15px;flex:1;max-width:84px}.lvs [aria-pressed=true]{background:var(--t);color:var(--c)}.ja .lvs [aria-pressed=true]{color:#ffd75e}
+.band .w{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;padding-block:16px}
+.band svg{width:112px;display:block}
+.band .j{display:block;font-size:27px}.band small{display:block;font-size:15px;margin-top:3px}
+.dots{display:flex;gap:6px;margin:10px 0}.dots i{height:9px;flex:1;max-width:44px;border-radius:9px;border:2px solid var(--t)}.dots .f{background:var(--t)}
+.band .go{width:100%;max-width:264px;background:var(--t);color:var(--c);padding:7px 16px;font-size:18px}
+.band.ja .go{color:#ffd75e}
+</style>
+<header class="w top"><div><h1>말을 해</h1><p>하루 5문장, 소리 내어 말하기</p></div>
+<div class="st"><b class="j" id="streak"></b><ul class="wk" id="week"></ul></div></header>
+<div id="bands"></div>
+<style>
+.spd{display:flex;align-items:center;gap:6px;max-width:440px}.spd span,.spd output{flex:none;font-size:15px}.spd output{min-width:3.2em;text-align:right;font-weight:700}.spd input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}.spd button{background:var(--soft);width:44px;padding:0;font-size:22px;line-height:1;flex:none}
+.lib .spd{margin-bottom:14px}.lib{padding-block:30px 60px}.lib h2{font-size:26px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tabs button{background:var(--soft)}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+details{border-top:2px solid var(--soft)}summary{min-height:52px;display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary .j{font-size:19px;flex:1}summary span:last-child{color:var(--mute);font-size:15px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:4px;align-items:center;padding:8px 0}
+.row p{margin:0}.row .t{font-size:18px;font-weight:600}.row .k{color:var(--mute);font-size:15px}
+.ic{padding:0;width:44px;display:grid;place-items:center}.ic svg{width:24px}
+.on .star{fill:currentColor}.start{background:var(--ink);color:var(--bg);margin:6px 0 18px}
+</style>
+<section class="w lib"><h2>전체 문장</h2><div class="tabs" id="tabs"></div><div class="tabs" id="lvt" role="group" aria-label="수준"></div><div class="spd"></div><div id="list"></div></section>
+</main>
+
+<main id="play" hidden>
+<style>
+#play{min-height:100vh;min-height:100dvh;background:var(--c);color:var(--t);display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;padding-block:8px;width:100%}.bar .dots{flex:1;margin:0}.bar .dots i{max-width:none}.bar .cur{background:color-mix(in srgb,var(--t) 45%,transparent)}
+#pf{flex:none}.hd{display:flex;align-items:center;gap:14px;width:100%;padding-block:2px 12px}.hd svg{width:92px;flex:none}.hd h2{font-size:25px}.hd p{margin:0 0 4px;font-size:15px}
+.sheet{flex:1;background:var(--bg);color:var(--ink);border-radius:26px 26px 0 0;padding-block:20px 30px}
+.sheet .w{display:flex;flex-direction:column;gap:14px;max-width:640px}
+#tx{font-size:clamp(25px,7vw,34px);line-height:1.35;font-weight:700;margin:0}
+#tx .y{color:var(--ok)}#tx .n{color:var(--no);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+#rd,#hg{margin:0;font-size:17px;color:var(--mute)}
+.rb{display:inline-flex;flex-direction:column;align-items:center;margin-right:.14em;line-height:1.25;vertical-align:bottom;white-space:nowrap}.rb i{font:500 max(13px,.5em)/1.35 system-ui,sans-serif;color:var(--mute);padding-inline:1px}.row .t{line-height:1.7}
+.hid{filter:blur(11px);user-select:none}
+.r{display:flex;flex-wrap:wrap;gap:8px}.r button{background:var(--soft);display:flex;align-items:center;gap:7px}.r svg{width:21px}
+#mic{background:var(--c);color:var(--t);font-size:21px;min-height:66px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:10px;width:100%}#mic svg{width:28px}
+#mic.live{outline:5px solid color-mix(in srgb,var(--c) 35%,transparent)}
+#fb{min-height:70px}#fb p{margin:0}#fb .j{font-size:24px}
+#self{display:grid;gap:8px}#self p{margin:0;font-size:15px;color:var(--mute)}
+.main{background:var(--ink)!important;color:var(--bg);font-size:19px;min-height:56px;width:100%;justify-content:center}
+.link{color:var(--mute);text-decoration:underline;font-size:15px;align-self:center}
+.res{list-style:none;margin:0;padding:0}.res li{display:flex;gap:12px;justify-content:space-between;padding:10px 0;border-bottom:2px solid var(--soft)}.res b{flex:none}
+.big{font-size:60px}
+</style>
+<div class="w bar"><button class="ic" id="quit" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="dots" id="pd"></div></div>
+<div class="w hd"><span id="pf"></span><div><p id="un"></p><h2 id="ko"></h2></div></div>
+<div class="sheet"><div class="w" id="q">
+<div id="words"><p id="tx"></p><p id="rd"></p><p id="hg"></p></div>
+<div class="r"><button id="hear"></button><button id="slow">천천히</button><button id="hide" aria-pressed="false">가리고 말하기</button></div>
+<div class="spd"></div>
+<button id="mic" class="j"></button>
+<div id="self" hidden><p id="why"></p><div class="r"><button data-s="ok">잘 말했어요</button><button data-s="so">조금 어려워요</button></div></div>
+<div id="fb" role="status"></div>
+<div class="r"><button id="next" class="main j" hidden>다음 문장</button></div>
+<button class="link" id="noscore">채점 없이 따라 말하기</button>
+</div><div class="w" id="end" hidden></div></div>
+</main>
+
+<script type="text/plain" id="data">
+#첫인사
+처음 뵙겠습니다. 반갑습니다.|Hello. Nice to meet you.|你好，很高兴认识你。|Nǐ hǎo, hěn gāoxìng rènshi nǐ.|니 하오, 헌 까오싱 런스 니|はじめまして。よろしくお願いします。|はじめまして。よろしくおねがいします。|하지메마시테. 요로시쿠 오네가이시마스|nǐ hǎo hěn gāo xìng rèn shi nǐ|はじめまして。^hajimemashite よろしく^yoroshiku お願いします。^onegaishimasu
+저는 한국에서 왔어요.|I'm from Korea.|我是从韩国来的。|Wǒ shì cóng Hánguó lái de.|워 스 총 한궈 라이 더|韓国から来ました。|かんこくからきました。|칸코쿠카라 키마시타|wǒ shì cóng hán guó lái de|韓国^kankoku から^kara 来ました。^kimashita
+이름이 뭐예요?|What's your name?|你叫什么名字？|Nǐ jiào shénme míngzi?|니 쟈오 션머 밍쯔|お名前は何ですか。|おなまえはなんですか。|오나마에와 난데스카|nǐ jiào shén me míng zi|お名前^onamae は^wa 何^nan です^desu か。^ka
+저는 교사예요.|I'm a teacher.|我是老师。|Wǒ shì lǎoshī.|워 스 라오스|私は教師です。|わたしはきょうしです。|와타시와 쿄-시데스|wǒ shì lǎo shī|私^watashi は^wa 教師^kyōshi です。^desu
+또 만나요.|See you again.|再见，下次见。|Zàijiàn, xià cì jiàn.|짜이지엔, 샤 츠 지엔|また会いましょう。|またあいましょう。|마타 아이마쇼-|zài jiàn xià cì jiàn|また^mata 会いましょう。^aimashō
+#안부
+잘 지내세요?|How are you?|你最近好吗？|Nǐ zuìjìn hǎo ma?|니 쭈이진 하오 마|お元気ですか。|おげんきですか。|오겡키데스카|nǐ zuì jìn hǎo ma|お元気^ogenki です^desu か。^ka
+네, 잘 지내요.|I'm doing well.|我很好，谢谢。|Wǒ hěn hǎo, xièxie.|워 헌 하오, 시에시에|はい、元気です。|はい、げんきです。|하이, 겡키데스|wǒ hěn hǎo xiè xie|はい、^hai 元気^genki です。^desu
+오랜만이에요.|Long time no see.|好久不见。|Hǎojiǔ bú jiàn.|하오지우 부 지엔|お久しぶりです。|おひさしぶりです。|오히사시부리데스|hǎo jiǔ bú jiàn|お久しぶり^ohisashiburi です。^desu
+오늘 좀 피곤해요.|I'm a little tired today.|我今天有点儿累。|Wǒ jīntiān yǒudiǎnr lèi.|워 진티엔 요우디얼 레이|今日は少し疲れました。|きょうはすこしつかれました。|쿄-와 스코시 츠카레마시타|wǒ jīn tiān yǒu diǎn r lèi|今日^kyō は^wa 少し^sukoshi 疲れました。^tsukaremashita
+좋은 하루 보내세요.|Have a nice day.|祝你今天愉快。|Zhù nǐ jīntiān yúkuài.|쭈 니 진티엔 위콰이|よい一日を。|よいいちにちを。|요이 이치니치오|zhù nǐ jīn tiān yú kuài|よい^yoi 一日^ichinichi を。^o
+#감사와 사과
+정말 감사합니다.|Thank you very much.|非常感谢。|Fēicháng gǎnxiè.|페이창 간시에|本当にありがとうございます。|ほんとうにありがとうございます。|혼토-니 아리가토- 고자이마스|fēi cháng gǎn xiè|本当^hontō に^ni ありがとう^arigatō ございます。^gozaimasu
+천만에요.|You're welcome.|不客气。|Bú kèqi.|부 커치|どういたしまして。|どういたしまして。|도-이타시마시테|bú kè qi|どう^dō いたしまして。^itashimashite
+늦어서 죄송해요.|I'm sorry I'm late.|对不起，我来晚了。|Duìbuqǐ, wǒ lái wǎn le.|뚜이부치, 워 라이 완 러|遅れてすみません。|おくれてすみません。|오쿠레테 스미마셍|duì bu qǐ wǒ lái wǎn le|遅れて^okurete すみません。^sumimasen
+괜찮아요.|That's okay.|没关系。|Méi guānxi.|메이 꽌시|大丈夫です。|だいじょうぶです。|다이죠-부데스|méi guān xi|大丈夫^daijōbu です。^desu
+도와주셔서 고마워요.|Thanks for your help.|谢谢你的帮助。|Xièxie nǐ de bāngzhù.|시에시에 니 더 빵쭈|手伝ってくれてありがとう。|てつだってくれてありがとう。|테츠닷테 쿠레테 아리가토-|xiè xie nǐ de bāng zhù|手伝って^tetsudatte くれて^kurete ありがとう。^arigatō
+#하루 일과
+저는 일곱 시에 일어나요.|I get up at seven.|我七点起床。|Wǒ qī diǎn qǐchuáng.|워 치 디엔 치촹|七時に起きます。|しちじにおきます。|시치지니 오키마스|wǒ qī diǎn qǐ chuáng|七時^shichiji に^ni 起きます。^okimasu
+매일 커피를 마셔요.|I drink coffee every day.|我每天喝咖啡。|Wǒ měitiān hē kāfēi.|워 메이티엔 허 카페이|毎日コーヒーを飲みます。|まいにちコーヒーをのみます。|마이니치 코-히-오 노미마스|wǒ měi tiān hē kā fēi|毎日^mainichi コーヒー^kōhī を^o 飲みます。^nomimasu
+버스로 출근해요.|I go to work by bus.|我坐公交车上班。|Wǒ zuò gōngjiāochē shàngbān.|워 쭈어 꽁쟈오처 샹빤|バスで会社に行きます。|バスでかいしゃにいきます。|바스데 카이샤니 이키마스|wǒ zuò gōng jiāo chē shàng bān|バス^basu で^de 会社^kaisha に^ni 行きます。^ikimasu
+저녁은 집에서 먹어요.|I have dinner at home.|我在家吃晚饭。|Wǒ zài jiā chī wǎnfàn.|워 짜이 쟈 츠 완판|晩ご飯は家で食べます。|ばんごはんはいえでたべます。|방고항와 이에데 타베마스|wǒ zài jiā chī wǎn fàn|晩ご飯^bangohan は^wa 家^ie で^de 食べます。^tabemasu
+일찍 자려고 해요.|I want to go to bed early.|我想早点儿睡觉。|Wǒ xiǎng zǎo diǎnr shuìjiào.|워 샹 짜오 디얼 슈이쟈오|早く寝たいです。|はやくねたいです。|하야쿠 네타이데스|wǒ xiǎng zǎo diǎn r shuì jiào|早く^hayaku 寝たい^netai です。^desu
+#시간과 약속
+지금 몇 시예요?|What time is it now?|现在几点？|Xiànzài jǐ diǎn?|시엔짜이 지 디엔|今何時ですか。|いまなんじですか。|이마 난지데스카|xiàn zài jǐ diǎn|今^ima 何時^nanji です^desu か。^ka
+내일 시간 있어요?|Are you free tomorrow?|你明天有时间吗？|Nǐ míngtiān yǒu shíjiān ma?|니 밍티엔 요우 스지엔 마|明日時間がありますか。|あしたじかんがありますか。|아시타 지캉가 아리마스카|nǐ míng tiān yǒu shí jiān ma|明日^ashita 時間^jikan が^ga あります^arimasu か。^ka
+세 시에 만나요.|Let's meet at three.|我们三点见吧。|Wǒmen sān diǎn jiàn ba.|워먼 싼 디엔 지엔 바|三時に会いましょう。|さんじにあいましょう。|산지니 아이마쇼-|wǒ men sān diǎn jiàn ba|三時^sanji に^ni 会いましょう。^aimashō
+어디에서 만날까요?|Where shall we meet?|我们在哪儿见面？|Wǒmen zài nǎr jiànmiàn?|워먼 짜이 날 지엔미엔|どこで会いましょうか。|どこであいましょうか。|도코데 아이마쇼-카|wǒ men zài nǎ r jiàn miàn|どこ^doko で^de 会いましょう^aimashō か。^ka
+잠깐만 기다려 주세요.|Please wait a moment.|请等一下。|Qǐng děng yíxià.|칭 덩 이샤|少し待ってください。|すこしまってください。|스코시 맛테 쿠다사이|qǐng děng yí xià|少し^sukoshi 待って^matte ください。^kudasai
+#가족
+가족이 몇 명이에요?|How many people are in your family?|你家有几口人？|Nǐ jiā yǒu jǐ kǒu rén?|니 쟈 요우 지 코우 런|何人家族ですか。|なんにんかぞくですか。|난닝 카조쿠데스카|nǐ jiā yǒu jǐ kǒu rén|何人^nannin 家族^kazoku です^desu か。^ka
+우리 가족은 세 명이에요.|There are three people in my family.|我家有三口人。|Wǒ jiā yǒu sān kǒu rén.|워 쟈 요우 싼 코우 런|三人家族です。|さんにんかぞくです。|산닝 카조쿠데스|wǒ jiā yǒu sān kǒu rén|三人^sannin 家族^kazoku です。^desu
+이쪽은 제 친구예요.|This is my friend.|这是我的朋友。|Zhè shì wǒ de péngyou.|쩌 스 워 더 펑요우|こちらは私の友達です。|こちらはわたしのともだちです。|코치라와 와타시노 토모다치데스|zhè shì wǒ de péng you|こちら^kochira は^wa 私^watashi の^no 友達^tomodachi です。^desu
+부모님은 고향에 사세요.|My parents live in my hometown.|我父母住在老家。|Wǒ fùmǔ zhù zài lǎojiā.|워 푸무 쭈 짜이 라오쟈|両親は故郷に住んでいます。|りょうしんはふるさとにすんでいます。|료-싱와 후루사토니 슨데 이마스|wǒ fù mǔ zhù zài lǎo jiā|両親^ryōshin は^wa 故郷^furusato に^ni 住んで^sunde います。^imasu
+주말에는 가족과 함께 보내요.|I spend weekends with my family.|周末我和家人在一起。|Zhōumò wǒ hé jiārén zài yìqǐ.|쪼우모 워 허 쟈런 짜이 이치|週末は家族と過ごします。|しゅうまつはかぞくとすごします。|슈-마츠와 카조쿠토 스고시마스|zhōu mò wǒ hé jiā rén zài yì qǐ|週末^shūmatsu は^wa 家族^kazoku と^to 過ごします。^sugoshimasu
+#날씨
+오늘 날씨가 좋네요.|The weather is nice today.|今天天气很好。|Jīntiān tiānqì hěn hǎo.|진티엔 티엔치 헌 하오|今日はいい天気ですね。|きょうはいいてんきですね。|쿄-와 이- 텡키데스네|jīn tiān tiān qì hěn hǎo|今日^kyō は^wa いい^ii 天気^tenki です^desu ね。^ne
+밖이 아주 추워요.|It's very cold outside.|外面很冷。|Wàimiàn hěn lěng.|와이미엔 헌 렁|外はとても寒いです。|そとはとてもさむいです。|소토와 토테모 사무이데스|wài miàn hěn lěng|外^soto は^wa とても^totemo 寒い^samui です。^desu
+비가 오고 있어요.|It's raining.|下雨了。|Xià yǔ le.|샤 위 러|雨が降っています。|あめがふっています。|아메가 훗테 이마스|xià yǔ le|雨^ame が^ga 降って^futte います。^imasu
+우산 있어요?|Do you have an umbrella?|你有雨伞吗？|Nǐ yǒu yǔsǎn ma?|니 요우 위싼 마|傘がありますか。|かさがありますか。|카사가 아리마스카|nǐ yǒu yǔ sǎn ma|傘^kasa が^ga あります^arimasu か。^ka
+저는 봄을 제일 좋아해요.|I like spring the most.|我最喜欢春天。|Wǒ zuì xǐhuan chūntiān.|워 쭈이 시환 춘티엔|春が一番好きです。|はるがいちばんすきです。|하루가 이치방 스키데스|wǒ zuì xǐ huan chūn tiān|春^haru が^ga 一番^ichiban 好き^suki です。^desu
+#취미
+취미가 뭐예요?|What's your hobby?|你的爱好是什么？|Nǐ de àihào shì shénme?|니 더 아이하오 스 션머|趣味は何ですか。|しゅみはなんですか。|슈미와 난데스카|nǐ de ài hào shì shén me|趣味^shumi は^wa 何^nan です^desu か。^ka
+저는 음악 듣는 걸 좋아해요.|I like listening to music.|我喜欢听音乐。|Wǒ xǐhuan tīng yīnyuè.|워 시환 팅 인위에|音楽を聞くのが好きです。|おんがくをきくのがすきです。|옹가쿠오 키쿠노가 스키데스|wǒ xǐ huan tīng yīn yuè|音楽^ongaku を^o 聞く^kiku の^no が^ga 好き^suki です。^desu
+주말마다 산책해요.|I take a walk every weekend.|我每个周末都去散步。|Wǒ měi ge zhōumò dōu qù sànbù.|워 메이 거 쪼우모 또우 취 싼뿌|毎週末散歩します。|まいしゅうまつさんぽします。|마이슈-마츠 삼포시마스|wǒ měi ge zhōu mò dōu qù sàn bù|毎週末^maishūmatsu 散歩^sanpo します。^shimasu
+같이 영화 볼래요?|Do you want to watch a movie together?|我们一起看电影，好吗？|Wǒmen yìqǐ kàn diànyǐng, hǎo ma?|워먼 이치 칸 띠엔잉, 하오 마|一緒に映画を見ませんか。|いっしょにえいがをみませんか。|잇쇼니 에-가오 미마셍카|wǒ men yì qǐ kàn diàn yǐng hǎo ma|一緒^issho に^ni 映画^eiga を^o 見ません^mimasen か。^ka
+외국어를 배우고 있어요.|I'm learning a foreign language.|我在学外语。|Wǒ zài xué wàiyǔ.|워 짜이 쉬에 와이위|外国語を習っています。|がいこくごをならっています。|가이코쿠고오 나랏테 이마스|wǒ zài xué wài yǔ|外国語^gaikokugo を^o 習って^naratte います。^imasu
+#카페
+커피 한 잔 주세요.|Can I have a coffee, please?|请给我一杯咖啡。|Qǐng gěi wǒ yì bēi kāfēi.|칭 게이 워 이 뻬이 카페이|コーヒーを一つください。|コーヒーをひとつください。|코-히-오 히토츠 쿠다사이|qǐng gěi wǒ yì bēi kā fēi|コーヒー^kōhī を^o 一つ^hitotsu ください。^kudasai
+차가운 걸로 할게요.|I'll have an iced one.|我要冰的。|Wǒ yào bīng de.|워 야오 삥 더|アイスでお願いします。|アイスでおねがいします。|아이스데 오네가이시마스|wǒ yào bīng de|アイス^aisu で^de お願いします。^onegaishimasu
+여기서 마실게요.|It's for here.|在这儿喝。|Zài zhèr hē.|짜이 쩔 허|ここで飲みます。|ここでのみます。|코코데 노미마스|zài zhè r hē|ここ^koko で^de 飲みます。^nomimasu
+포장해 주세요.|To go, please.|我要打包。|Wǒ yào dǎbāo.|워 야오 다빠오|持ち帰りでお願いします。|もちかえりでおねがいします。|모치카에리데 오네가이시마스|wǒ yào dǎ bāo|持ち帰り^mochikaeri で^de お願いします。^onegaishimasu
+와이파이 비밀번호가 뭐예요?|What's the Wi-Fi password?|无线网密码是多少？|Wúxiànwǎng mìmǎ shì duōshao?|우시엔왕 미마 스 뚜어샤오|ワイファイのパスワードは何ですか。|ワイファイのパスワードはなんですか。|와이화이노 파스와-도와 난데스카|wú xiàn wǎng mì mǎ shì duō shao|ワイファイ^waifai の^no パスワード^pasuwādo は^wa 何^nan です^desu か。^ka
+#식당
+메뉴판 좀 주세요.|Can I see the menu, please?|请给我菜单。|Qǐng gěi wǒ càidān.|칭 게이 워 차이딴|メニューをください。|メニューをください。|메뉴-오 쿠다사이|qǐng gěi wǒ cài dān|メニュー^menyū を^o ください。^kudasai
+추천 메뉴가 뭐예요?|What do you recommend?|你推荐什么菜？|Nǐ tuījiàn shénme cài?|니 투이지엔 션머 차이|おすすめは何ですか。|おすすめはなんですか。|오스스메와 난데스카|nǐ tuī jiàn shén me cài|おすすめ^osusume は^wa 何^nan です^desu か。^ka
+이거 두 개 주세요.|I'll take two of these.|我要两个这个。|Wǒ yào liǎng ge zhège.|워 야오 량 거 쩌거|これを二つください。|これをふたつください。|코레오 후타츠 쿠다사이|wǒ yào liǎng ge zhè ge|これ^kore を^o 二つ^futatsu ください。^kudasai
+정말 맛있어요.|It's really delicious.|真好吃。|Zhēn hǎochī.|쩐 하오츠|とてもおいしいです。|とてもおいしいです。|토테모 오이시-데스|zhēn hǎo chī|とても^totemo おいしい^oishii です。^desu
+계산해 주세요.|Check, please.|买单。|Mǎidān.|마이딴|お会計お願いします。|おかいけいおねがいします。|오카이케- 오네가이시마스|mǎi dān|お会計^okaikei お願いします。^onegaishimasu
+#쇼핑
+이거 얼마예요?|How much is this?|这个多少钱？|Zhège duōshao qián?|쩌거 뚜어샤오 치엔|これはいくらですか。|これはいくらですか。|코레와 이쿠라데스카|zhè ge duō shao qián|これ^kore は^wa いくら^ikura です^desu か。^ka
+입어 봐도 돼요?|Can I try this on?|我可以试穿吗？|Wǒ kěyǐ shìchuān ma?|워 커이 스촨 마|試着してもいいですか。|しちゃくしてもいいですか。|시챠쿠시테모 이-데스카|wǒ kě yǐ shì chuān ma|試着^shichaku して^shite も^mo いい^ii です^desu か。^ka
+더 큰 거 있어요?|Do you have a bigger one?|有大一点儿的吗？|Yǒu dà yìdiǎnr de ma?|요우 따 이디얼 더 마|もっと大きいのはありますか。|もっとおおきいのはありますか。|못토 오-키-노와 아리마스카|yǒu dà yì diǎn r de ma|もっと^motto 大きい^ōkii の^no は^wa あります^arimasu か。^ka
+조금 비싸네요.|It's a little expensive.|有点儿贵。|Yǒudiǎnr guì.|요우디얼 꾸이|少し高いですね。|すこしたかいですね。|스코시 타카이데스네|yǒu diǎn r guì|少し^sukoshi 高い^takai です^desu ね。^ne
+카드로 결제할게요.|I'll pay by card.|我要刷卡。|Wǒ yào shuākǎ.|워 야오 슈아카|カードで払います。|カードではらいます。|카-도데 하라이마스|wǒ yào shuā kǎ|カード^kādo で^de 払います。^haraimasu
+#길 찾기
+화장실이 어디예요?|Where is the restroom?|洗手间在哪儿？|Xǐshǒujiān zài nǎr?|시쇼우지엔 짜이 날|トイレはどこですか。|トイレはどこですか。|토이레와 도코데스카|xǐ shǒu jiān zài nǎ r|トイレ^toire は^wa どこ^doko です^desu か。^ka
+역까지 어떻게 가요?|How do I get to the station?|去车站怎么走？|Qù chēzhàn zěnme zǒu?|취 처짠 쩐머 쪼우|駅までどう行けばいいですか。|えきまでどういけばいいですか。|에키마데 도- 이케바 이-데스카|qù chē zhàn zěn me zǒu|駅^eki まで^made どう^dō 行けば^ikeba いい^ii です^desu か。^ka
+여기서 멀어요?|Is it far from here?|离这儿远吗？|Lí zhèr yuǎn ma?|리 쩔 위엔 마|ここから遠いですか。|ここからとおいですか。|코코카라 토-이데스카|lí zhè r yuǎn ma|ここ^koko から^kara 遠い^tōi です^desu か。^ka
+오른쪽으로 가세요.|Turn right, please.|请往右拐。|Qǐng wǎng yòu guǎi.|칭 왕 요우 과이|右に曲がってください。|みぎにまがってください。|미기니 마갓테 쿠다사이|qǐng wǎng yòu guǎi|右^migi に^ni 曲がって^magatte ください。^kudasai
+길을 잃었어요.|I'm lost.|我迷路了。|Wǒ mílù le.|워 미루 러|道に迷いました。|みちにまよいました。|미치니 마요이마시타|wǒ mí lù le|道^michi に^ni 迷いました。^mayoimashita
+#교통
+표 두 장 주세요.|Two tickets, please.|我要两张票。|Wǒ yào liǎng zhāng piào.|워 야오 량 짱 퍄오|切符を二枚ください。|きっぷをにまいください。|킵푸오 니마이 쿠다사이|wǒ yào liǎng zhāng piào|切符^kippu を^o 二枚^nimai ください。^kudasai
+이 버스 공항에 가요?|Does this bus go to the airport?|这辆车去机场吗？|Zhè liàng chē qù jīchǎng ma?|쩌 량 처 취 지창 마|このバスは空港に行きますか。|このバスはくうこうにいきますか。|코노 바스와 쿠-코-니 이키마스카|zhè liàng chē qù jī chǎng ma|この^kono バス^basu は^wa 空港^kūkō に^ni 行きます^ikimasu か。^ka
+다음 역에서 내려요.|I'm getting off at the next stop.|我下一站下车。|Wǒ xià yí zhàn xià chē.|워 샤 이 짠 샤 처|次の駅で降ります。|つぎのえきでおります。|츠기노 에키데 오리마스|wǒ xià yí zhàn xià chē|次^tsugi の^no 駅^eki で^de 降ります。^orimasu
+여기에 세워 주세요.|Please stop here.|请在这儿停车。|Qǐng zài zhèr tíngchē.|칭 짜이 쩔 팅처|ここで止めてください。|ここでとめてください。|코코데 토메테 쿠다사이|qǐng zài zhè r tíng chē|ここ^koko で^de 止めて^tomete ください。^kudasai
+얼마나 걸려요?|How long does it take?|需要多长时间？|Xūyào duō cháng shíjiān?|쉬야오 뚜어 창 스지엔|どのくらいかかりますか。|どのくらいかかりますか。|도노쿠라이 카카리마스카|xū yào duō cháng shí jiān|どの^dono くらい^kurai かかります^kakarimasu か。^ka
+#호텔
+예약했어요.|I have a reservation.|我预订了房间。|Wǒ yùdìng le fángjiān.|워 위띵 러 팡지엔|予約しました。|よやくしました。|요야쿠시마시타|wǒ yù dìng le fáng jiān|予約^yoyaku しました。^shimashita
+체크인하고 싶어요.|I'd like to check in.|我想办理入住。|Wǒ xiǎng bànlǐ rùzhù.|워 샹 빤리 루쭈|チェックインをお願いします。|チェックインをおねがいします。|첵쿠잉오 오네가이시마스|wǒ xiǎng bàn lǐ rù zhù|チェックイン^chekkuin を^o お願いします。^onegaishimasu
+아침 식사는 몇 시예요?|What time is breakfast?|早餐几点开始？|Zǎocān jǐ diǎn kāishǐ?|짜오찬 지 디엔 카이스|朝食は何時ですか。|ちょうしょくはなんじですか。|쵸-쇼쿠와 난지데스카|zǎo cān jǐ diǎn kāi shǐ|朝食^chōshoku は^wa 何時^nanji です^desu か。^ka
+방이 너무 추워요.|My room is too cold.|房间太冷了。|Fángjiān tài lěng le.|팡지엔 타이 렁 러|部屋が寒すぎます。|へやがさむすぎます。|헤야가 사무스기마스|fáng jiān tài lěng le|部屋^heya が^ga 寒すぎます。^samusugimasu
+짐을 맡겨도 될까요?|Can I leave my luggage here?|可以寄存行李吗？|Kěyǐ jìcún xíngli ma?|커이 지춘 싱리 마|荷物を預けてもいいですか。|にもつをあずけてもいいですか。|니모츠오 아즈케테모 이-데스카|kě yǐ jì cún xíng li ma|荷物^nimotsu を^o 預けて^azukete も^mo いい^ii です^desu か。^ka
+#여행지
+사진 좀 찍어 주시겠어요?|Could you take a picture of us?|可以帮我们拍照吗？|Kěyǐ bāng wǒmen pāizhào ma?|커이 빵 워먼 파이짜오 마|写真を撮ってもらえますか。|しゃしんをとってもらえますか。|샤싱오 톳테 모라에마스카|kě yǐ bāng wǒ men pāi zhào ma|写真^shashin を^o 撮って^totte もらえます^moraemasu か。^ka
+여기는 처음이에요.|It's my first time here.|我第一次来这里。|Wǒ dì yī cì lái zhèlǐ.|워 띠 이 츠 라이 쩌리|ここは初めてです。|ここははじめてです。|코코와 하지메테데스|wǒ dì yī cì lái zhè lǐ|ここ^koko は^wa 初めて^hajimete です。^desu
+경치가 정말 아름다워요.|The view is beautiful.|风景真美。|Fēngjǐng zhēn měi.|펑징 쩐 메이|景色が本当にきれいです。|けしきがほんとうにきれいです。|케시키가 혼토-니 키레-데스|fēng jǐng zhēn měi|景色^keshiki が^ga 本当^hontō に^ni きれい^kirei です。^desu
+입장료가 얼마예요?|How much is the entrance fee?|门票多少钱？|Ménpiào duōshao qián?|먼퍄오 뚜어샤오 치엔|入場料はいくらですか。|にゅうじょうりょうはいくらですか。|뉴-죠-료-와 이쿠라데스카|mén piào duō shao qián|入場料^nyūjōryō は^wa いくら^ikura です^desu か。^ka
+몇 시에 문을 닫아요?|What time do you close?|你们几点关门？|Nǐmen jǐ diǎn guānmén?|니먼 지 디엔 꽌먼|何時に閉まりますか。|なんじにしまりますか。|난지니 시마리마스카|nǐ men jǐ diǎn guān mén|何時^nanji に^ni 閉まります^shimarimasu か。^ka
+#말이 막힐 때
+다시 한번 말해 주세요.|Could you say that again?|请再说一遍。|Qǐng zài shuō yí biàn.|칭 짜이 슈어 이 삐엔|もう一度言ってください。|もういちどいってください。|모- 이치도 잇테 쿠다사이|qǐng zài shuō yí biàn|もう^mō 一度^ichido 言って^itte ください。^kudasai
+천천히 말해 주세요.|Please speak slowly.|请说慢一点儿。|Qǐng shuō màn yìdiǎnr.|칭 슈어 만 이디얼|ゆっくり話してください。|ゆっくりはなしてください。|육쿠리 하나시테 쿠다사이|qǐng shuō màn yì diǎn r|ゆっくり^yukkuri 話して^hanashite ください。^kudasai
+무슨 뜻이에요?|What does it mean?|这是什么意思？|Zhè shì shénme yìsi?|쩌 스 션머 이쓰|どういう意味ですか。|どういういみですか。|도-이우 이미데스카|zhè shì shén me yì si|どう^dō いう^iu 意味^imi です^desu か。^ka
+아직 잘 못해요.|I'm not good at it yet.|我说得还不太好。|Wǒ shuō de hái bú tài hǎo.|워 슈어 더 하이 부 타이 하오|まだ上手ではありません。|まだじょうずではありません。|마다 죠-즈데와 아리마셍|wǒ shuō de hái bú tài hǎo|まだ^mada 上手^jōzu では^dewa ありません。^arimasen
+한국어 할 수 있어요?|Do you speak Korean?|你会说韩语吗？|Nǐ huì shuō Hányǔ ma?|니 후이 슈어 한위 마|韓国語が話せますか。|かんこくごがはなせますか。|캉코쿠고가 하나세마스카|nǐ huì shuō hán yǔ ma|韓国語^kankokugo が^ga 話せます^hanasemasu か。^ka
+#몸이 아플 때
+머리가 아파요.|I have a headache.|我头疼。|Wǒ tóuténg.|워 토우텅|頭が痛いです。|あたまがいたいです。|아타마가 이타이데스|wǒ tóu téng|頭^atama が^ga 痛い^itai です。^desu
+감기에 걸렸어요.|I caught a cold.|我感冒了。|Wǒ gǎnmào le.|워 간마오 러|風邪をひきました。|かぜをひきました。|카제오 히키마시타|wǒ gǎn mào le|風邪^kaze を^o ひきました。^hikimashita
+근처에 약국이 있어요?|Is there a pharmacy nearby?|附近有药店吗？|Fùjìn yǒu yàodiàn ma?|푸진 요우 야오띠엔 마|近くに薬局がありますか。|ちかくにやっきょくがありますか。|치카쿠니 약쿄쿠가 아리마스카|fù jìn yǒu yào diàn ma|近く^chikaku に^ni 薬局^yakkyoku が^ga あります^arimasu か。^ka
+병원에 가고 싶어요.|I want to see a doctor.|我想去医院。|Wǒ xiǎng qù yīyuàn.|워 샹 취 이위엔|病院に行きたいです。|びょういんにいきたいです。|뵤-인니 이키타이데스|wǒ xiǎng qù yī yuàn|病院^byōin に^ni 行きたい^ikitai です。^desu
+도와주세요!|Please help me!|请帮帮我！|Qǐng bāngbang wǒ!|칭 빵방 워|助けてください。|たすけてください。|타스케테 쿠다사이|qǐng bāng bang wǒ|助けて^tasukete ください。^kudasai
+#전화와 연락
+여보세요, 누구세요?|Hello, who is this?|喂，请问您是哪位？|Wéi, qǐngwèn nín shì nǎ wèi?|웨이, 칭원 닌 스 나 웨이|もしもし、どちら様ですか。|もしもし、どちらさまですか。|모시모시, 도치라사마데스카|wéi qǐng wèn nín shì nǎ wèi|もしもし、^moshimoshi どちら様^dochirasama です^desu か。^ka
+나중에 전화할게요.|I'll call you later.|我晚点儿给你打电话。|Wǒ wǎn diǎnr gěi nǐ dǎ diànhuà.|워 완 디얼 게이 니 다 띠엔화|後で電話します。|あとででんわします。|아토데 뎅와시마스|wǒ wǎn diǎn r gěi nǐ dǎ diàn huà|後で^atode 電話^denwa します。^shimasu
+전화번호가 어떻게 되세요?|What's your phone number?|你的电话号码是多少？|Nǐ de diànhuà hàomǎ shì duōshao?|니 더 띠엔화 하오마 스 뚜어샤오|電話番号を教えてください。|でんわばんごうをおしえてください。|뎅와방고-오 오시에테 쿠다사이|nǐ de diàn huà hào mǎ shì duō shao|電話^denwa 番号^bangō を^o 教えて^oshiete ください。^kudasai
+메시지를 보냈어요.|I sent you a message.|我给你发信息了。|Wǒ gěi nǐ fā xìnxī le.|워 게이 니 파 신시 러|メッセージを送りました。|メッセージをおくりました。|멧세-지오 오쿠리마시타|wǒ gěi nǐ fā xìn xī le|メッセージ^messēji を^o 送りました。^okurimashita
+잘 안 들려요.|I can't hear you well.|我听不清楚。|Wǒ tīng bu qīngchu.|워 팅 부 칭추|よく聞こえません。|よくきこえません。|요쿠 키코에마셍|wǒ tīng bu qīng chu|よく^yoku 聞こえません。^kikoemasen
+#학교
+오늘 수업이 네 시간 있어요.|I have four classes today.|我今天有四节课。|Wǒ jīntiān yǒu sì jié kè.|워 진티엔 요우 쓰 지에 커|今日は授業が四時間あります。|きょうはじゅぎょうがよじかんあります。|쿄-와 쥬교-가 요지캉 아리마스|wǒ jīn tiān yǒu sì jié kè|今日^kyō は^wa 授業^jugyō が^ga 四時間^yojikan あります。^arimasu
+질문 있어요?|Do you have any questions?|你有问题吗？|Nǐ yǒu wèntí ma?|니 요우 원티 마|質問がありますか。|しつもんがありますか。|시츠몽가 아리마스카|nǐ yǒu wèn tí ma|質問^shitsumon が^ga あります^arimasu か。^ka
+책을 펴세요.|Open your books, please.|请打开书。|Qǐng dǎkāi shū.|칭 다카이 슈|本を開いてください。|ほんをひらいてください。|홍오 히라이테 쿠다사이|qǐng dǎ kāi shū|本^hon を^o 開いて^hiraite ください。^kudasai
+아주 잘했어요.|You did a great job.|你做得很好。|Nǐ zuò de hěn hǎo.|니 쭈어 더 헌 하오|よくできました。|よくできました。|요쿠 데키마시타|nǐ zuò de hěn hǎo|よく^yoku できました。^dekimashita
+시험이 다음 주에 있어요.|The exam is next week.|考试在下个星期。|Kǎoshì zài xià ge xīngqī.|카오스 짜이 샤 거 싱치|試験は来週です。|しけんはらいしゅうです。|시켕와 라이슈-데스|kǎo shì zài xià ge xīng qī|試験^shiken は^wa 来週^raishū です。^desu
+#생각과 계획
+저도 그렇게 생각해요.|I think so, too.|我也这么想。|Wǒ yě zhème xiǎng.|워 예 쩌머 샹|私もそう思います。|わたしもそうおもいます。|와타시모 소- 오모이마스|wǒ yě zhè me xiǎng|私^watashi も^mo そう^sō 思います。^omoimasu
+내년에 여행을 가고 싶어요.|I want to travel next year.|我明年想去旅行。|Wǒ míngnián xiǎng qù lǚxíng.|워 밍니엔 샹 취 뤼싱|来年旅行に行きたいです。|らいねんりょこうにいきたいです。|라이넹 료코-니 이키타이데스|wǒ míng nián xiǎng qù lǚ xíng|来年^rainen 旅行^ryokō に^ni 行きたい^ikitai です。^desu
+좋은 생각이에요.|That's a good idea.|这是个好主意。|Zhè shì ge hǎo zhǔyi.|쩌 스 거 하오 쥬이|いい考えですね。|いいかんがえですね。|이- 캉가에데스네|zhè shì ge hǎo zhǔ yi|いい^ii 考え^kangae です^desu ね。^ne
+매일 조금씩 연습해요.|I practice a little every day.|我每天练习一点儿。|Wǒ měitiān liànxí yìdiǎnr.|워 메이티엔 리엔시 이디얼|毎日少しずつ練習します。|まいにちすこしずつれんしゅうします。|마이니치 스코시즈츠 렌슈-시마스|wǒ měi tiān liàn xí yì diǎn r|毎日^mainichi 少し^sukoshi ずつ^zutsu 練習^renshū します。^shimasu
+포기하지 마세요.|Don't give up.|不要放弃。|Bú yào fàngqì.|부 야오 팡치|あきらめないでください。|あきらめないでください。|아키라메나이데 쿠다사이|bú yào fàng qì|あきらめないで^akiramenaide ください。^kudasai
+@1
+#일상 이야기
+어제는 하루 종일 집에서 쉬었어요.|I stayed home and rested all day yesterday.|我昨天在家休息了一整天。|wǒ zuótiān zàijiā xiūxī le yìzhěngtiān|워 쭈어티엔 짜이쟈 시우시 러 이쩡티엔|昨日は一日中家で休みました。|きのうはいちにちじゅういえでやすみました。|키노-와 이치니치쥬- 이에데 야스미마시타|wǒ zuó tiān zài jiā xiū xī le yì zhěng tiān|昨日^kinō は^wa 一日中^ichinichijū 家^ie で^de 休みました。^yasumimashita
+요즘 일이 많아서 조금 바빠요.|I've been a little busy with work lately.|最近工作很多，有点儿忙。|zuìjìn gōngzuò hěnduō, yǒudiǎnr máng|쭈이진 꽁쭈어 헌뚜어, 요우디얼 망|最近は仕事が多くて少し忙しいです。|さいきんはしごとがおおくてすこしいそがしいです。|사이킹와 시고토가 오-쿠테 스코시 이소가시이데스|zuì jìn gōng zuò hěn duō yǒu diǎn r máng|最近^saikin は^wa 仕事^shigoto が^ga 多くて^ōkute 少し^sukoshi 忙しい^isogashii です。^desu
+퇴근하고 나서 운동하러 가요.|I go to the gym after work.|我下班以后去运动。|wǒ xiàbān yǐhòu qù yùndòng|워 샤빤 이호우 취 윈똥|仕事が終わってから運動しに行きます。|しごとがおわってからうんどうしにいきます。|시고토가 오왓테카라 운도-시니 이키마스|wǒ xià bān yǐ hòu qù yùn dòng|仕事^shigoto が^ga 終わって^owatte から^kara 運動し^undōshi に^ni 行きます。^ikimasu
+날씨가 좋으면 산책하러 갈 거예요.|If the weather is nice, I'll go for a walk.|如果天气好，我就去散步。|rúguǒ tiānqì hǎo, wǒ jiù qù sànbù|루꾸어 티엔치 하오, 워 지우 취 싼뿌|天気がよければ散歩に行きます。|てんきがよければさんぽにいきます。|텡키가 요케레바 삼포니 이키마스|rú guǒ tiān qì hǎo wǒ jiù qù sàn bù|天気^tenki が^ga よければ^yokereba 散歩^sanpo に^ni 行きます。^ikimasu
+자기 전에 책을 읽는 습관이 있어요.|I have a habit of reading before bed.|我有睡前看书的习惯。|wǒ yǒu shuì qián kànshū de xíguàn|워 요우 슈이 치엔 칸슈 더 시꽌|寝る前に本を読む習慣があります。|ねるまえにほんをよむしゅうかんがあります。|네루 마에니 홍오 요무 슈-캉가 아리마스|wǒ yǒu shuì qián kàn shū de xí guàn|寝る^neru 前^mae に^ni 本^hon を^o 読む^yomu 習慣^shūkan が^ga あります。^arimasu
+#약속 바꾸기
+죄송하지만 약속을 미룰 수 있을까요?|I'm sorry, but could we put off our meeting?|不好意思，我们可以改天见面吗？|bùhǎoyìsi, wǒmen kěyǐ gǎitiān jiànmiàn ma|뿌하오이쓰, 워먼 커이 까이티엔 지엔미엔 마|すみませんが、約束を延ばしてもいいですか。|すみませんが、やくそくをのばしてもいいですか。|스미마셍가, 야쿠소쿠오 노바시테모 이-데스카|bù hǎo yì si wǒ men kě yǐ gǎi tiān jiàn miàn ma|すみません^sumimasen が、^ga 約束^yakusoku を^o 延ばして^nobashite も^mo いい^ii です^desu か。^ka
+갑자기 일이 생겼어요.|Something suddenly came up.|我突然有事了。|wǒ tūrán yǒushì le|워 투란 요우스 러|急に用事ができました。|きゅうにようじができました。|큐-니 요-지가 데키마시타|wǒ tū rán yǒu shì le|急に^kyūni 用事^yōji が^ga できました。^dekimashita
+다음 주는 언제가 편하세요?|When would be good for you next week?|下周你什么时候方便？|xiàzhōu nǐ shénme shíhou fāngbiàn|샤쪼우 니 션머 스호우 팡삐엔|来週はいつが都合がいいですか。|らいしゅうはいつがつごうがいいですか。|라이슈-와 이츠가 츠고-가 이-데스카|xià zhōu nǐ shén me shí hou fāng biàn|来週^raishū は^wa いつ^itsu が^ga 都合^tsugō が^ga いい^ii です^desu か。^ka
+차가 막혀서 조금 늦을 것 같아요.|I might be a little late because of traffic.|路上堵车，我可能会晚一点儿到。|lùshàng dǔchē, wǒ kěnéng huìwǎn yìdiǎnr dào|루샹 뚜처, 워 커넝 후이완 이디얼 따오|道が混んでいて少し遅れそうです。|みちがこんでいてすこしおくれそうです。|미치가 콘데 이테 스코시 오쿠레소-데스|lù shàng dǔ chē wǒ kě néng huì wǎn yì diǎn r dào|道^michi が^ga 混んで^konde いて^ite 少し^sukoshi 遅れそう^okuresō です。^desu
+도착하면 바로 연락할게요.|I'll contact you as soon as I arrive.|我到了就马上联系你。|wǒ dào le jiù mǎshàng liánxì nǐ|워 따오 러 지우 마샹 리엔시 니|着いたらすぐ連絡します。|ついたらすぐれんらくします。|츠이타라 스구 렌라쿠 시마스|wǒ dào le jiù mǎ shàng lián xì nǐ|着いたら^tsuitara すぐ^sugu 連絡^renraku します。^shimasu
+#의견 말하기
+제 생각에는 이 방법이 더 좋아요.|I think this way is better.|我觉得这个办法更好。|wǒ juéde zhège bànfǎ gènghǎo|워 쥐에더 쩌거 빤파 껑하오|私はこの方法のほうがいいと思います。|わたしはこのほうほうのほうがいいとおもいます。|와타시와 코노 호-호-노 호-가 이-토 오모이마스|wǒ jué de zhè ge bàn fǎ gèng hǎo|私^watashi は^wa この^kono 方法^hōhō の^no ほう^hō が^ga いい^ii と^to 思います。^omoimasu
+그 말에 동의하지만 다른 의견도 있어요.|I agree, but I have another opinion.|我同意，不过我还有别的看法。|wǒ tóngyì, búguò wǒ háiyǒu biéde kànfǎ|워 통이, 뿌꾸어 워 하이요우 삐에더 칸파|賛成ですが、別の意見もあります。|さんせいですが、べつのいけんもあります。|산세이데스가, 베츠노 이켕모 아리마스|wǒ tóng yì bú guò wǒ hái yǒu bié de kàn fǎ|賛成^sansei です^desu が、^ga 別^betsu の^no 意見^iken も^mo あります。^arimasu
+왜 그렇게 생각하세요?|Why do you think so?|你为什么这么想？|nǐ wèishénme zhème xiǎng|니 웨이션머 쩌머 샹|どうしてそう思いますか。|どうしてそうおもいますか。|도-시테 소- 오모이마스카|nǐ wèi shén me zhè me xiǎng|どうして^dōshite そう^sō 思います^omoimasu か。^ka
+둘 중에 하나만 골라야 해요.|We have to choose only one of the two.|两个里面只能选一个。|liǎngge lǐmiàn zhǐnéng xuǎn yíge|량거 리미엔 쯔넝 쉬엔 이거|二つの中から一つだけ選ばなければなりません。|ふたつのなかからひとつだけえらばなければなりません。|후타츠노 나카카라 히토츠다케 에라바나케레바 나리마셍|liǎng ge lǐ miàn zhǐ néng xuǎn yí ge|二つ^futatsu の^no 中^naka から^kara 一つ^hitotsu だけ^dake 選ばなければ^erabanakereba なりません。^narimasen
+조금 더 생각해 보고 말씀드릴게요.|Let me think about it a little more and tell you.|我再想一想，然后告诉你。|wǒ zài xiǎngyixiǎng, ránhòu gàosu nǐ|워 짜이 샹이샹, 란호우 까오쑤 니|もう少し考えてからお話しします。|もうすこしかんがえてからおはなしします。|모- 스코시 캉가에테카라 오하나시 시마스|wǒ zài xiǎng yi xiǎng rán hòu gào su nǐ|もう^mō 少し^sukoshi 考えて^kangaete から^kara お話し^ohanashi します。^shimasu
+#식당에서 부탁
+창가 자리로 예약하고 싶어요.|I'd like to reserve a table by the window.|我想预订靠窗的座位。|wǒ xiǎng yùdìng kàochuāng de zuòwèi|워 샹 위띵 카오촹 더 쭈어웨이|窓側の席を予約したいです。|まどがわのせきをよやくしたいです。|마도가와노 세키오 요야쿠 시타이데스|wǒ xiǎng yù dìng kào chuāng de zuò wèi|窓側^madogawa の^no 席^seki を^o 予約^yoyaku したい^shitai です。^desu
+이 음식은 많이 매운가요?|Is this dish very spicy?|这个菜很辣吗？|zhège cài hěn là ma|쩌거 차이 헌 라 마|この料理はとても辛いですか。|このりょうりはとてもからいですか。|코노 료-리와 토테모 카라이데스카|zhè ge cài hěn là ma|この^kono 料理^ryōri は^wa とても^totemo 辛い^karai です^desu か。^ka
+고수는 빼고 만들어 주세요.|Please make it without cilantro.|请不要放香菜。|qǐng búyào fàng xiāngcài|칭 뿌야오 팡 샹차이|パクチー抜きでお願いします。|パクチーぬきでおねがいします。|파쿠치- 누키데 오네가이 시마스|qǐng bú yào fàng xiāng cài|パクチー^pakuchī 抜き^nuki で^de お願い^onegai します。^shimasu
+주문한 음식이 아직 안 나왔어요.|The food I ordered hasn't come yet.|我点的菜还没上来。|wǒdiǎn de cài hái méi shànglái|워띠엔 더 차이 하이 메이 샹라이|注文した料理がまだ来ていません。|ちゅうもんしたりょうりがまだきていません。|츄-몽 시타 료-리가 마다 키테 이마셍|wǒ diǎn de cài hái méi shàng lái|注文^chūmon した^shita 料理^ryōri が^ga まだ^mada 来て^kite いません。^imasen
+남은 음식을 싸 갈 수 있을까요?|Can I take the leftovers home?|剩下的菜可以打包吗？|shèngxià de cài kěyǐ dǎbāo ma|셩샤 더 차이 커이 따빠오 마|残った料理を持ち帰ることはできますか。|のこったりょうりをもちかえることはできますか。|노콧타 료-리오 모치카에루 코토와 데키마스카|shèng xià de cài kě yǐ dǎ bāo ma|残った^nokotta 料理^ryōri を^o 持ち帰る^mochikaeru こと^koto は^wa できます^dekimasu か。^ka
+#여행 중 문제
+비행기가 두 시간 늦어졌어요.|My flight was delayed by two hours.|飞机晚点了两个小时。|fēijī wǎndiǎn le liǎngge xiǎoshí|페이지 완띠엔 러 량거 샤오스|飛行機が二時間遅れました。|ひこうきがにじかんおくれました。|히코-키가 니지캉 오쿠레마시타|fēi jī wǎn diǎn le liǎng ge xiǎo shí|飛行機^hikōki が^ga 二時間^nijikan 遅れました。^okuremashita
+짐이 아직 안 나왔는데 어떻게 하죠?|My luggage hasn't come out yet. What should I do?|我的行李还没出来，怎么办？|wǒ de xíngli hái méi chūlái, zěnmebàn|워 더 싱리 하이 메이 추라이, 쩐머빤|荷物がまだ出てこないのですが、どうすればいいですか。|にもつがまだでてこないのですが、どうすればいいですか。|니모츠가 마다 데테 코나이노데스가, 도- 스레바 이-데스카|wǒ de xíng li hái méi chū lái zěn me bàn|荷物^nimotsu が^ga まだ^mada 出て^dete こない^konai の^no です^desu が、^ga どう^dō すれば^sureba いい^ii です^desu か。^ka
+지갑을 잃어버린 것 같아요.|I think I lost my wallet.|我的钱包好像丢了。|wǒ de qiánbāo hǎoxiàng diū le|워 더 치엔빠오 하오샹 띠우 러|財布をなくしたようです。|さいふをなくしたようです。|사이후오 나쿠시타 요-데스|wǒ de qián bāo hǎo xiàng diū le|財布^saifu を^o なくした^nakushita よう^yō です。^desu
+예약한 방과 달라요.|This is different from the room I booked.|这和我预订的房间不一样。|zhè hé wǒ yùdìng de fángjiān bù yíyàng|쩌 허 워 위띵 더 팡지엔 뿌 이양|予約した部屋と違います。|よやくしたへやとちがいます。|요야쿠 시타 헤야토 치가이마스|zhè hé wǒ yù dìng de fáng jiān bù yí yàng|予約^yoyaku した^shita 部屋^heya と^to 違います。^chigaimasu
+이 근처에서 가 볼 만한 곳을 알려 주세요.|Please tell me some places worth visiting near here.|请告诉我附近有什么值得去的地方。|qǐng gàosu wǒ fùjìn yǒu shénme zhíde qù de dìfang|칭 까오쑤 워 푸진 요우 션머 쯔더 취 더 띠팡|この近くのおすすめの場所を教えてください。|このちかくのおすすめのばしょをおしえてください。|코노 치카쿠노 오스스메노 바쇼오 오시에테 쿠다사이|qǐng gào su wǒ fù jìn yǒu shén me zhí de qù de dì fang|この^kono 近く^chikaku の^no おすすめ^osusume の^no 場所^basho を^o 教えて^oshiete ください。^kudasai
+#교환과 환불
+어제 산 옷을 교환하고 싶어요.|I'd like to exchange the clothes I bought yesterday.|我想换昨天买的衣服。|wǒ xiǎng huàn zuótiān mǎi de yīfu|워 샹 환 쭈어티엔 마이 더 이푸|昨日買った服を交換したいです。|きのうかったふくをこうかんしたいです。|키노- 캇타 후쿠오 코-캉 시타이데스|wǒ xiǎng huàn zuó tiān mǎi de yī fu|昨日^kinō 買った^katta 服^fuku を^o 交換^kōkan したい^shitai です。^desu
+사이즈가 안 맞아요.|The size doesn't fit me.|大小不合适。|dàxiǎo bù héshì|따샤오 뿌 허스|サイズが合いません。|サイズがあいません。|사이즈가 아이마셍|dà xiǎo bù hé shì|サイズ^saizu が^ga 合いません。^aimasen
+영수증은 여기 있어요.|Here is the receipt.|收据在这里。|shōujù zài zhèlǐ|소우쥐 짜이 쩌리|レシートはここにあります。|レシートはここにあります。|레시-토와 코코니 아리마스|shōu jù zài zhè lǐ|レシート^reshīto は^wa ここ^koko に^ni あります。^arimasu
+환불하는 데 며칠이나 걸려요?|How many days does the refund take?|退款需要几天？|tuìkuǎn xūyào jǐtiān|투이콴 쉬야오 지티엔|返金には何日かかりますか。|へんきんにはなんにちかかりますか。|헹킹니와 난니치 카카리마스카|tuì kuǎn xū yào jǐ tiān|返金^henkin に^ni は^wa 何日^nannichi かかります^kakarimasu か。^ka
+다른 색깔도 보여 주시겠어요?|Could you show me another color?|可以给我看看别的颜色吗？|kěyǐ gěi wǒ kànkan biéde yánsè ma|커이 게이 워 칸칸 삐에더 옌써 마|ほかの色も見せてもらえますか。|ほかのいろもみせてもらえますか。|호카노 이로모 미세테 모라에마스카|kě yǐ gěi wǒ kàn kan bié de yán sè ma|ほか^hoka の^no 色^iro も^mo 見せて^misete もらえます^moraemasu か。^ka
+#건강한 습관
+건강을 위해서 매일 걷고 있어요.|I walk every day for my health.|为了健康，我每天走路。|wèile jiànkāng, wǒ měitiān zǒulù|웨이러 지엔캉, 워 메이티엔 쪼우루|健康のために毎日歩いています。|けんこうのためにまいにちあるいています。|켕코-노 타메니 마이니치 아루이테 이마스|wèi le jiàn kāng wǒ měi tiān zǒu lù|健康^kenkō の^no ため^tame に^ni 毎日^mainichi 歩いて^aruite います。^imasu
+요즘 잠을 잘 못 자요.|I haven't been sleeping well lately.|我最近睡得不好。|wǒ zuìjìn shuìde bùhǎo|워 쭈이진 슈이더 뿌하오|最近よく眠れません。|さいきんよくねむれません。|사이킹 요쿠 네무레마셍|wǒ zuì jìn shuì de bù hǎo|最近^saikin よく^yoku 眠れません。^nemuremasen
+물을 많이 마시려고 노력해요.|I try to drink a lot of water.|我尽量多喝水。|wǒ jǐnliàng duōhēshuǐ|워 진량 뚜어허슈이|水をたくさん飲むようにしています。|みずをたくさんのむようにしています。|미즈오 타쿠상 노무 요-니 시테 이마스|wǒ jǐn liàng duō hē shuǐ|水^mizu を^o たくさん^takusan 飲む^nomu ように^yōni して^shite います。^imasu
+커피를 줄이기로 했어요.|I decided to cut down on coffee.|我决定少喝咖啡。|wǒ juédìng shǎo hēkāfēi|워 쥐에띵 샤오 허카페이|コーヒーを減らすことにしました。|コーヒーをへらすことにしました。|코-히-오 헤라스 코토니 시마시타|wǒ jué dìng shǎo hē kā fēi|コーヒー^kōhī を^o 減らす^herasu こと^koto に^ni しました。^shimashita
+무리하지 말고 푹 쉬세요.|Don't overdo it, and get some good rest.|别太累了，好好休息吧。|biétàilèi le, hǎohǎo xiūxī ba|삐에타이레이 러, 하오하오 시우시 바|無理をしないでゆっくり休んでください。|むりをしないでゆっくりやすんでください。|무리오 시나이데 육쿠리 야슨데 쿠다사이|bié tài lèi le hǎo hǎo xiū xī ba|無理^muri を^o しないで^shinaide ゆっくり^yukkuri 休んで^yasunde ください。^kudasai
+#학교와 수업
+모르는 것이 있으면 언제든지 물어보세요.|If you don't understand something, ask me anytime.|如果有不懂的地方，随时可以问我。|rúguǒ yǒu bù dǒng de dìfang, suíshí kěyǐ wèn wǒ|루꾸어 요우 뿌 똥 더 띠팡, 쑤이스 커이 원 워|分からないことがあれば、いつでも聞いてください。|わからないことがあれば、いつでもきいてください。|와카라나이 코토가 아레바, 이츠데모 키이테 쿠다사이|rú guǒ yǒu bù dǒng de dì fang suí shí kě yǐ wèn wǒ|分からない^wakaranai こと^koto が^ga あれば、^areba いつでも^itsudemo 聞いて^kiite ください。^kudasai
+옆 사람과 함께 연습해 봅시다.|Let's practice with the person next to you.|我们和旁边的同学一起练习吧。|wǒmen hé pángbiān de tóngxué yìqǐ liànxí ba|워먼 허 팡삐엔 더 통쉬에 이치 리엔시 바|隣の人と一緒に練習しましょう。|となりのひとといっしょにれんしゅうしましょう。|토나리노 히토토 잇쇼니 렌슈- 시마쇼-|wǒ men hé páng biān de tóng xué yì qǐ liàn xí ba|隣^tonari の^no 人^hito と^to 一緒^issho に^ni 練習^renshū しましょう。^shimashō
+숙제는 금요일까지 내면 돼요.|You can turn in your homework by Friday.|作业星期五以前交就可以。|zuòyè xīngqīwǔ yǐqián jiāo jiù kěyǐ|쭈어예 싱치우 이치엔 쟈오 지우 커이|宿題は金曜日までに出せばいいです。|しゅくだいはきんようびまでにだせばいいです。|슈쿠다이와 킨요-비마데니 다세바 이-데스|zuò yè xīng qī wǔ yǐ qián jiāo jiù kě yǐ|宿題^shukudai は^wa 金曜日^kinyōbi まで^made に^ni 出せば^daseba いい^ii です。^desu
+틀려도 괜찮으니까 크게 말해 보세요.|It's okay to make mistakes, so speak up.|说错了也没关系，请大声说。|shuōcuò le yě méiguānxi, qǐng dàshēng shuō|슈어추어 러 예 메이꽌시, 칭 따셩 슈어|間違えても大丈夫ですから、大きい声で言ってください。|まちがえてもだいじょうぶですから、おおきいこえでいってください。|마치가에테모 다이죠-부데스카라, 오-키이 코에데 잇테 쿠다사이|shuō cuò le yě méi guān xi qǐng dà shēng shuō|間違えて^machigaete も^mo 大丈夫^daijōbu です^desu から、^kara 大きい^ōkii 声^koe で^de 言って^itte ください。^kudasai
+어제보다 발음이 훨씬 좋아졌어요.|Your pronunciation is much better than yesterday.|你的发音比昨天好多了。|nǐ de fāyīn bǐ zuótiān hǎoduō le|니 더 파인 삐 쭈어티엔 하오뚜어 러|昨日より発音がずっとよくなりました。|きのうよりはつおんがずっとよくなりました。|키노-요리 하츠옹가 즛토 요쿠 나리마시타|nǐ de fā yīn bǐ zuó tiān hǎo duō le|昨日^kinō より^yori 発音^hatsuon が^ga ずっと^zutto よく^yoku なりました。^narimashita
+#직장에서
+회의 자료를 이메일로 보내 드렸어요.|I sent you the meeting materials by email.|我已经把会议资料发到你的邮箱了。|wǒ yǐjīng bǎ huìyì zīliào fādào nǐ de yóuxiāng le|워 이징 바 후이이 쯔랴오 파따오 니 더 요우샹 러|会議の資料をメールで送りました。|かいぎのしりょうをメールでおくりました。|카이기노 시료-오 메-루데 오쿠리마시타|wǒ yǐ jīng bǎ huì yì zī liào fā dào nǐ de yóu xiāng le|会議^kaigi の^no 資料^shiryō を^o メール^mēru で^de 送りました。^okurimashita
+이 부분을 다시 설명해 주시겠어요?|Could you explain this part again?|你能再解释一下这个部分吗？|nǐ néng zài jiěshìyíxià zhège bùfen ma|니 넝 짜이 지에스이샤 쩌거 뿌펀 마|この部分をもう一度説明してもらえますか。|このぶぶんをもういちどせつめいしてもらえますか。|코노 부붕오 모- 이치도 세츠메이 시테 모라에마스카|nǐ néng zài jiě shì yí xià zhè ge bù fen ma|この^kono 部分^bubun を^o もう^mō 一度^ichido 説明^setsumei して^shite もらえます^moraemasu か。^ka
+오늘까지 끝내야 해요.|I have to finish it by today.|今天必须做完。|jīntiān bìxū zuò wán|진티엔 삐쉬 쭈어 완|今日までに終わらせなければなりません。|きょうまでにおわらせなければなりません。|쿄-마데니 오와라세나케레바 나리마셍|jīn tiān bì xū zuò wán|今日^kyō まで^made に^ni 終わらせなければ^owarasenakereba なりません。^narimasen
+제가 도와드릴 일이 있을까요?|Is there anything I can help you with?|有什么我可以帮忙的吗？|yǒu shénme wǒ kěyǐ bāngmáng de ma|요우 션머 워 커이 빵망 더 마|何か手伝うことはありますか。|なにかてつだうことはありますか。|나니카 테츠다우 코토와 아리마스카|yǒu shén me wǒ kě yǐ bāng máng de ma|何か^nanika 手伝う^tetsudau こと^koto は^wa あります^arimasu か。^ka
+확인하고 나서 다시 연락드리겠습니다.|I'll check and get back to you.|我确认以后再联系您。|wǒ quèrèn yǐhòu zài liánxì nín|워 취에런 이호우 짜이 리엔시 닌|確認してからまた連絡します。|かくにんしてからまたれんらくします。|카쿠닝 시테카라 마타 렌라쿠 시마스|wǒ què rèn yǐ hòu zài lián xì nín|確認^kakunin して^shite から^kara また^mata 連絡^renraku します。^shimasu
+#감정 표현
+그 소식을 듣고 정말 기뻤어요.|I was so happy to hear the news.|听到这个消息，我非常高兴。|tīngdào zhège xiāoxi, wǒ fēichánggāoxìng|팅따오 쩌거 샤오시, 워 페이창까오싱|その知らせを聞いて本当にうれしかったです。|そのしらせをきいてほんとうにうれしかったです。|소노 시라세오 키이테 혼토-니 우레시캇타데스|tīng dào zhè ge xiāo xi wǒ fēi cháng gāo xìng|その^sono 知らせ^shirase を^o 聞いて^kiite 本当^hontō に^ni うれしかった^ureshikatta です。^desu
+발표 때문에 조금 긴장돼요.|I'm a little nervous about my presentation.|因为要发表，我有点儿紧张。|yīnwèi yào fābiǎo, wǒ yǒudiǎnr jǐnzhāng|인웨이 야오 파뺘오, 워 요우디얼 진짱|発表のことで少し緊張しています。|はっぴょうのことですこしきんちょうしています。|합표-노 코토데 스코시 킨쵸- 시테 이마스|yīn wèi yào fā biǎo wǒ yǒu diǎn r jǐn zhāng|発表^happyō の^no こと^koto で^de 少し^sukoshi 緊張^kinchō して^shite います。^imasu
+너무 걱정하지 마세요. 잘될 거예요.|Don't worry too much. It will work out.|别太担心，会顺利的。|biétài dānxīn, huì shùnlì de|삐에타이 딴신, 후이 슌리 더|あまり心配しないでください。きっとうまくいきます。|あまりしんぱいしないでください。きっとうまくいきます。|아마리 심파이 시나이데 쿠다사이. 킷토 우마쿠 이키마스|bié tài dān xīn huì shùn lì de|あまり^amari 心配^shinpai しないで^shinaide ください。^kudasai きっと^kitto うまく^umaku いきます。^ikimasu
+생각보다 어려워서 놀랐어요.|I was surprised because it was harder than I thought.|比我想的难，我很吃惊。|bǐ wǒ xiǎng de nán, wǒ hěn chījīng|삐 워 샹 더 난, 워 헌 츠징|思ったより難しくて驚きました。|おもったよりむずかしくておどろきました。|오못타요리 무즈카시쿠테 오도로키마시타|bǐ wǒ xiǎng de nán wǒ hěn chī jīng|思った^omotta より^yori 難しくて^muzukashikute 驚きました。^odorokimashita
+함께해 주셔서 정말 든든했어요.|Having you with me gave me strength.|有你陪着我，我很安心。|yǒu nǐ péi zhe wǒ, wǒ hěn ānxīn|요우 니 페이 쩌 워, 워 헌 안신|一緒にいてくれて心強かったです。|いっしょにいてくれてこころづよかったです。|잇쇼니 이테 쿠레테 코코로즈요캇타데스|yǒu nǐ péi zhe wǒ wǒ hěn ān xīn|一緒^issho に^ni いて^ite くれて^kurete 心強かった^kokorozuyokatta です。^desu
+@2
+#토론하기
+그 의견에도 일리가 있지만, 다른 면도 봐야 합니다.|That's a fair point, but we should also look at the other side.|你说的有道理，但是我们也应该看到另一面。|nǐ shuō de yǒu dàolǐ, dànshì wǒmen yě yīnggāi kàndào lìngyímiàn|니 슈어 더 요우 따오리, 딴스 워먼 예 잉까이 칸따오 링이미엔|その意見にも一理ありますが、別の面も見るべきです。|そのいけんにもいちりありますが、べつのめんもみるべきです。|소노 이켕니모 이치리 아리마스가, 베츠노 멩모 미루베키데스|nǐ shuō de yǒu dào lǐ dàn shì wǒ men yě yīng gāi kàn dào lìng yí miàn|その^sono 意見^iken に^ni も^mo 一理^ichiri あります^arimasu が、^ga 別^betsu の^no 面^men も^mo 見るべき^mirubeki です。^desu
+구체적인 예를 하나 들어 주시겠어요?|Could you give us a specific example?|你能举一个具体的例子吗？|nǐ néngjǔ yíge jùtǐ de lìzi ma|니 넝쥐 이거 쥐티 더 리쯔 마|具体的な例を一つ挙げてもらえますか。|ぐたいてきなれいをひとつあげてもらえますか。|구타이테키나 레이오 히토츠 아게테 모라에마스카|nǐ néng jǔ yí ge jù tǐ de lì zi ma|具体的な^gutaitekina 例^rei を^o 一つ^hitotsu 挙げて^agete もらえます^moraemasu か。^ka
+문제의 원인부터 분명히 해야 합니다.|We need to make the cause of the problem clear first.|我们首先要弄清楚问题的原因。|wǒmen shǒuxiān yào nòngqīngchu wèntí de yuányīn|워먼 소우시엔 야오 농칭추 원티 더 위엔인|まず問題の原因をはっきりさせる必要があります。|まずもんだいのげんいんをはっきりさせるひつようがあります。|마즈 몬다이노 겡잉오 학키리 사세루 히츠요-가 아리마스|wǒ men shǒu xiān yào nòng qīng chu wèn tí de yuán yīn|まず^mazu 問題^mondai の^no 原因^genin を^o はっきり^hakkiri させる^saseru 必要^hitsuyō が^ga あります。^arimasu
+장점과 단점을 함께 비교해 봅시다.|Let's compare the advantages and disadvantages together.|我们来比较一下优点和缺点。|wǒmen lái bǐjiào yíxià yōudiǎn hé quēdiǎn|워먼 라이 삐쟈오 이샤 요우띠엔 허 취에띠엔|長所と短所を一緒に比べてみましょう。|ちょうしょとたんしょをいっしょにくらべてみましょう。|쵸-쇼토 탄쇼오 잇쇼니 쿠라베테 미마쇼-|wǒ men lái bǐ jiào yí xià yōu diǎn hé quē diǎn|長所^chōsho と^to 短所^tansho を^o 一緒^issho に^ni 比べて^kurabete みましょう。^mimashō
+결론적으로 저는 이 제안에 찬성합니다.|In conclusion, I am in favor of this proposal.|总的来说，我赞成这个建议。|zǒngdeláishuō, wǒ zànchéng zhège jiànyì|쫑더라이슈어, 워 짠청 쩌거 지엔이|結論として、私はこの提案に賛成です。|けつろんとして、わたしはこのていあんにさんせいです。|케츠롱토 시테, 와타시와 코노 테이앙니 산세이데스|zǒng de lái shuō wǒ zàn chéng zhè ge jiàn yì|結論^ketsuron と^to して、^shite 私^watashi は^wa この^kono 提案^teian に^ni 賛成^sansei です。^desu
+#교육 이야기
+좋은 교육은 스스로 생각하는 힘을 길러 줍니다.|Good education helps students learn to think for themselves.|好的教育能培养独立思考的能力。|hǎo de jiàoyù néng péiyǎng dúlìsīkǎo de nénglì|하오 더 쟈오위 넝 페이양 뚜리쓰카오 더 넝리|よい教育は自分で考える力を育てます。|よいきょういくはじぶんでかんがえるちからをそだてます。|요이 쿄-이쿠와 지붕데 캉가에루 치카라오 소다테마스|hǎo de jiào yù néng péi yǎng dú lì sī kǎo de néng lì|よい^yoi 教育^kyōiku は^wa 自分^jibun で^de 考える^kangaeru 力^chikara を^o 育てます。^sodatemasu
+성적보다 배우는 과정이 더 중요합니다.|The learning process matters more than grades.|学习的过程比成绩更重要。|xuéxí de guòchéng bǐ chéngjì gèng zhòngyào|쉬에시 더 꾸어청 삐 청지 껑 쫑야오|成績よりも学ぶ過程のほうが大切です。|せいせきよりもまなぶかていのほうがたいせつです。|세이세키요리모 마나부 카테이노 호-가 타이세츠데스|xué xí de guò chéng bǐ chéng jì gèng zhòng yào|成績^seiseki より^yori も^mo 学ぶ^manabu 過程^katei の^no ほう^hō が^ga 大切^taisetsu です。^desu
+학생마다 배우는 속도가 다릅니다.|Every student learns at a different pace.|每个学生的学习速度都不一样。|měige xuésheng de xuéxí sùdù dōu bù yíyàng|메이거 쉬에셩 더 쉬에시 쑤뚜 또우 뿌 이양|学ぶ速さは学生によって違います。|まなぶはやさはがくせいによってちがいます。|마나부 하야사와 가쿠세이니 욧테 치가이마스|měi ge xué sheng de xué xí sù dù dōu bù yí yàng|学ぶ^manabu 速さ^hayasa は^wa 学生^gakusei に^ni よって^yotte 違います。^chigaimasu
+실수를 두려워하지 않는 분위기를 만들어야 합니다.|We should create an atmosphere where no one is afraid of mistakes.|我们应该创造一个不怕犯错的环境。|wǒmen yīnggāi chuàngzào yíge búpà fàncuò de huánjìng|워먼 잉까이 촹짜오 이거 뿌파 판추어 더 환징|失敗を恐れない雰囲気を作ることが必要です。|しっぱいをおそれないふんいきをつくることがひつようです。|십파이오 오소레나이 훙이키오 츠쿠루 코토가 히츠요-데스|wǒ men yīng gāi chuàng zào yí ge bú pà fàn cuò de huán jìng|失敗^shippai を^o 恐れない^osorenai 雰囲気^funiki を^o 作る^tsukuru こと^koto が^ga 必要^hitsuyō です。^desu
+질문이 많은 교실은 살아 있는 교실입니다.|A classroom full of questions is a lively classroom.|充满问题的教室才是有活力的教室。|chōngmǎn wèntí de jiàoshì cái shì yǒu huólì de jiàoshì|총만 원티 더 쟈오스 차이 스 요우 후어리 더 쟈오스|質問の多い教室は生き生きとした教室です。|しつもんのおおいきょうしつはいきいきとしたきょうしつです。|시츠몽노 오-이 쿄-시츠와 이키이키토 시타 쿄-시츠데스|chōng mǎn wèn tí de jiào shì cái shì yǒu huó lì de jiào shì|質問^shitsumon の^no 多い^ōi 教室^kyōshitsu は^wa 生き生き^ikiiki と^to した^shita 教室^kyōshitsu です。^desu
+#환경과 미래
+작은 실천이 모이면 큰 변화를 만들 수 있어요.|Small actions can add up to a big change.|小小的行动加起来，就能带来很大的改变。|xiǎoxiǎode xíngdòng jiā qǐlái, jiù néng dàilái hěndà de gǎibiàn|샤오샤오더 싱똥 쟈 치라이, 지우 넝 따이라이 헌따 더 까이삐엔|小さな行動が集まれば、大きな変化を生むことができます。|ちいさなこうどうがあつまれば、おおきなへんかをうむことができます。|치이사나 코-도-가 아츠마레바, 오-키나 헹카오 우무 코토가 데키마스|xiǎo xiǎo de xíng dòng jiā qǐ lái jiù néng dài lái hěn dà de gǎi biàn|小さな^chiisana 行動^kōdō が^ga 集まれば、^atsumareba 大きな^ōkina 変化^henka を^o 生む^umu こと^koto が^ga できます。^dekimasu
+일회용품 사용을 줄이는 것부터 시작합시다.|Let's start by using fewer disposable products.|让我们从少用一次性用品开始吧。|ràng wǒmen cóngshǎoyòng yícìxìng yòngpǐn kāishǐ ba|랑 워먼 총샤오용 이츠싱 용핀 카이스 바|使い捨て用品を減らすことから始めましょう。|つかいすてようひんをへらすことからはじめましょう。|츠카이스테요-힝오 헤라스 코토카라 하지메마쇼-|ràng wǒ men cóng shǎo yòng yí cì xìng yòng pǐn kāi shǐ ba|使い捨て用品^tsukaisuteyōhin を^o 減らす^herasu こと^koto から^kara 始めましょう。^hajimemashō
+기후 변화는 더 이상 남의 일이 아닙니다.|Climate change is no longer someone else's problem.|气候变化不再是别人的事情了。|qìhòubiànhuà búzài shì biérén de shìqing le|치호우삐엔화 뿌짜이 스 삐에런 더 스칭 러|気候変動はもう他人事ではありません。|きこうへんどうはもうひとごとではありません。|키코- 헨도-와 모- 히토고토데와 아리마셍|qì hòu biàn huà bú zài shì bié rén de shì qing le|気候^kikō 変動^hendō は^wa もう^mō 他人事^hitogoto で^de は^wa ありません。^arimasen
+바다를 지키는 것은 우리 모두의 책임입니다.|Protecting the ocean is everyone's responsibility.|保护海洋是我们每个人的责任。|bǎohù hǎiyáng shì wǒmen měigè rén de zérèn|빠오후 하이양 스 워먼 메이거 런 더 쩌런|海を守ることは私たちみんなの責任です。|うみをまもることはわたしたちみんなのせきにんです。|우미오 마모루 코토와 와타시타치 민나노 세키닝데스|bǎo hù hǎi yáng shì wǒ men měi gè rén de zé rèn|海^umi を^o 守る^mamoru こと^koto は^wa 私たち^watashitachi みんな^minna の^no 責任^sekinin です。^desu
+다음 세대를 위해 지금 행동해야 합니다.|We must act now for the next generation.|为了下一代，我们现在就要行动。|wèile xiàyídài, wǒmen xiànzài jiùyào xíngdòng|웨이러 샤이따이, 워먼 시엔짜이 지우야오 싱똥|次の世代のために、今行動しなければなりません。|つぎのせだいのために、いまこうどうしなければなりません。|츠기노 세다이노 타메니, 이마 코-도- 시나케레바 나리마셍|wèi le xià yí dài wǒ men xiàn zài jiù yào xíng dòng|次^tsugi の^no 世代^sedai の^no ため^tame に、^ni 今^ima 行動^kōdō しなければ^shinakereba なりません。^narimasen
+#기술과 인공지능
+인공지능은 우리의 생활 방식을 빠르게 바꾸고 있습니다.|Artificial intelligence is quickly changing the way we live.|人工智能正在快速改变我们的生活方式。|réngōngzhìnéng zhèngzài kuàisù gǎibiàn wǒmen de shēnghuó fāngshì|런꽁쯔넝 쩡짜이 콰이쑤 까이삐엔 워먼 더 셩후어 팡스|人工知能は私たちの生活を急速に変えています。|じんこうちのうはわたしたちのせいかつをきゅうそくにかえています。|징코- 치노-와 와타시타치노 세이카츠오 큐-소쿠니 카에테 이마스|rén gōng zhì néng zhèng zài kuài sù gǎi biàn wǒ men de shēng huó fāng shì|人工^jinkō 知能^chinō は^wa 私たち^watashitachi の^no 生活^seikatsu を^o 急速に^kyūsokuni 変えて^kaete います。^imasu
+편리하지만 지나치게 의존하면 안 됩니다.|It is convenient, but we shouldn't depend on it too much.|虽然很方便，但是不能过分依赖它。|suīrán hěn fāngbiàn, dànshì bùnéng guòfèn yīlài tā|쑤이란 헌 팡삐엔, 딴스 뿌넝 꾸어펀 이라이 타|便利ですが、頼りすぎてはいけません。|べんりですが、たよりすぎてはいけません。|벤리데스가, 타요리스기테와 이케마셍|suī rán hěn fāng biàn dàn shì bù néng guò fèn yī lài tā|便利^benri です^desu が、^ga 頼りすぎて^tayorisugite は^wa いけません。^ikemasen
+인터넷 정보가 모두 사실인 것은 아닙니다.|Not everything on the internet is true.|网上的信息不一定都是真的。|wǎngshàng de xìnxī bù yídìng dōu shì zhēnde|왕샹 더 신시 뿌 이띵 또우 스 쩐더|インターネットの情報がすべて正しいとは限りません。|インターネットのじょうほうがすべてただしいとはかぎりません。|인타-넷토노 죠-호-가 스베테 타다시이토와 카기리마셍|wǎng shàng de xìn xī bù yí dìng dōu shì zhēn de|インターネット^intānetto の^no 情報^jōhō が^ga すべて^subete 正しい^tadashii と^to は^wa 限りません。^kagirimasen
+개인 정보를 보호하는 것이 무엇보다 중요합니다.|Protecting personal information is more important than anything else.|保护个人信息比什么都重要。|bǎohù gèrénxìnxī bǐ shénme dōu zhòngyào|빠오후 거런신시 삐 션머 또우 쫑야오|個人情報を守ることが何よりも大切です。|こじんじょうほうをまもることがなによりもたいせつです。|코징 죠-호-오 마모루 코토가 나니요리모 타이세츠데스|bǎo hù gè rén xìn xī bǐ shén me dōu zhòng yào|個人^kojin 情報^jōhō を^o 守る^mamoru こと^koto が^ga 何より^naniyori も^mo 大切^taisetsu です。^desu
+기술을 어떻게 쓰느냐는 결국 사람에게 달려 있습니다.|In the end, how we use technology is up to us.|怎么使用技术，最终取决于人。|zěnme shǐyòng jìshù, zuìzhōng qǔjuéyú rén|쩐머 스용 지슈, 쭈이쫑 취쥐에위 런|技術をどう使うかは、結局人間次第です。|ぎじゅつをどうつかうかは、けっきょくにんげんしだいです。|기쥬츠오 도- 츠카우카와, 켁쿄쿠 닝겡 시다이데스|zěn me shǐ yòng jì shù zuì zhōng qǔ jué yú rén|技術^gijutsu を^o どう^dō 使う^tsukau か^ka は、^wa 結局^kekkyoku 人間^ningen 次第^shidai です。^desu
+#회의와 발표
+바쁘신 가운데 참석해 주셔서 감사합니다.|Thank you for joining us despite your busy schedule.|感谢各位在百忙之中参加会议。|gǎnxiè gèwèi zài bǎimángzhīzhōng cānjiā huìyì|깐시에 거웨이 짜이 빠이망쯔쫑 찬쟈 후이이|お忙しい中、ご参加いただきありがとうございます。|おいそがしいなか、ごさんかいただきありがとうございます。|오이소가시이 나카, 고상카 이타다키 아리가토- 고자이마스|gǎn xiè gè wèi zài bǎi máng zhī zhōng cān jiā huì yì|お忙しい^oisogashii 中、^naka ご参加^gosanka いただき^itadaki ありがとう^arigatō ございます。^gozaimasu
+먼저 오늘의 주제를 간단히 소개하겠습니다.|First, let me briefly introduce today's topic.|首先，我来简单介绍一下今天的主题。|shǒuxiān, wǒlái jiǎndān jièshào yíxià jīntiān de zhǔtí|소우시엔, 워라이 지엔딴 지에샤오 이샤 진티엔 더 쭈티|まず、今日のテーマを簡単に紹介します。|まず、きょうのテーマをかんたんにしょうかいします。|마즈, 쿄-노 테-마오 칸탄니 쇼-카이 시마스|shǒu xiān wǒ lái jiǎn dān jiè shào yí xià jīn tiān de zhǔ tí|まず、^mazu 今日^kyō の^no テーマ^tēma を^o 簡単に^kantanni 紹介^shōkai します。^shimasu
+이 그래프를 보시면 변화를 알 수 있습니다.|As you can see in this graph, there has been a change.|从这张图表可以看出变化。|cóng zhèzhāng túbiǎo kěyǐ kànchū biànhuà|총 쩌짱 투뺘오 커이 칸추 삐엔화|このグラフを見ると変化が分かります。|このグラフをみるとへんかがわかります。|코노 구라후오 미루토 헹카가 와카리마스|cóng zhè zhāng tú biǎo kě yǐ kàn chū biàn huà|この^kono グラフ^gurafu を^o 見る^miru と^to 変化^henka が^ga 分かります。^wakarimasu
+질문이 있으시면 발표가 끝난 뒤에 받겠습니다.|I'll take questions after the presentation.|如果有问题，请在发表结束以后提问。|rúguǒ yǒu wèntí, qǐng zài fābiǎo jiéshù yǐhòu tíwèn|루꾸어 요우 원티, 칭 짜이 파뺘오 지에슈 이호우 티원|質問は発表が終わったあとにお受けします。|しつもんははっぴょうがおわったあとにおうけします。|시츠몽와 합표-가 오왓타 아토니 오우케 시마스|rú guǒ yǒu wèn tí qǐng zài fā biǎo jié shù yǐ hòu tí wèn|質問^shitsumon は^wa 発表^happyō が^ga 終わった^owatta あと^ato に^ni お受け^ouke します。^shimasu
+오늘 논의한 내용을 정리해 보겠습니다.|Let me sum up what we discussed today.|我来总结一下今天讨论的内容。|wǒlái zǒngjié yíxià jīntiān tǎolùn de nèiróng|워라이 쫑지에 이샤 진티엔 타오룬 더 네이롱|今日話し合った内容をまとめます。|きょうはなしあったないようをまとめます。|쿄- 하나시앗타 나이요-오 마토메마스|wǒ lái zǒng jié yí xià jīn tiān tǎo lùn de nèi róng|今日^kyō 話し合った^hanashiatta 内容^naiyō を^o まとめます。^matomemasu
+#문화 차이
+나라마다 인사하는 방법이 다릅니다.|Each country has its own way of greeting people.|每个国家打招呼的方式都不同。|měige guójiā dǎzhāohu de fāngshì dōu bùtóng|메이거 꾸어쟈 따짜오후 더 팡스 또우 뿌통|国によって挨拶のしかたが違います。|くにによってあいさつのしかたがちがいます。|쿠니니 욧테 아이사츠노 시카타가 치가이마스|měi ge guó jiā dǎ zhāo hu de fāng shì dōu bù tóng|国^kuni に^ni よって^yotte 挨拶^aisatsu の^no しかた^shikata が^ga 違います。^chigaimasu
+다르다는 것은 틀렸다는 뜻이 아닙니다.|Being different does not mean being wrong.|不同并不意味着错误。|bùtóng bìng bú yìwèizhe cuòwù|뿌통 삥 뿌 이웨이쩌 추어우|違うということは、間違いという意味ではありません。|ちがうということは、まちがいといういみではありません。|치가우토 이우 코토와, 마치가이토 이우 이미데와 아리마셍|bù tóng bìng bú yì wèi zhe cuò wù|違う^chigau と^to いう^iu こと^koto は、^wa 間違い^machigai と^to いう^iu 意味^imi で^de は^wa ありません。^arimasen
+그 나라 문화를 알면 언어도 더 재미있어집니다.|Knowing the culture makes the language more interesting.|了解一个国家的文化，学习语言会更有意思。|liǎojiě yíge guójiā de wénhuà, xuéxí yǔyán huì gèng yǒuyìsi|랴오지에 이거 꾸어쟈 더 원화, 쉬에시 위옌 후이 껑 요우이쓰|その国の文化を知ると、言葉の勉強ももっと面白くなります。|そのくにのぶんかをしると、ことばのべんきょうももっとおもしろくなります。|소노 쿠니노 붕카오 시루토, 코토바노 벵쿄-모 못토 오모시로쿠 나리마스|liǎo jiě yí ge guó jiā de wén huà xué xí yǔ yán huì gèng yǒu yì si|その^sono 国^kuni の^no 文化^bunka を^o 知る^shiru と、^to 言葉^kotoba の^no 勉強^benkyō も^mo もっと^motto 面白く^omoshiroku なります。^narimasu
+처음에는 낯설었지만 이제 익숙해졌어요.|It felt strange at first, but now I'm used to it.|刚开始觉得很陌生，现在已经习惯了。|gāng kāishǐ juéde hěn mòshēng, xiànzài yǐjīng xíguàn le|깡 카이스 쥐에더 헌 모셩, 시엔짜이 이징 시꽌 러|初めは慣れませんでしたが、今はもう慣れました。|はじめはなれませんでしたが、いまはもうなれました。|하지메와 나레마센데시타가, 이마와 모- 나레마시타|gāng kāi shǐ jué de hěn mò shēng xiàn zài yǐ jīng xí guàn le|初め^hajime は^wa 慣れませんでした^naremasendeshita が、^ga 今^ima は^wa もう^mō 慣れました。^naremashita
+서로 존중하는 마음이 가장 중요합니다.|Respect for each other matters the most.|互相尊重是最重要的。|hùxiāng zūnzhòng shì zuì zhòngyào de|후샹 쭌쫑 스 쭈이 쫑야오 더|お互いを尊重する気持ちが一番大切です。|おたがいをそんちょうするきもちがいちばんたいせつです。|오타가이오 손쵸- 스루 키모치가 이치방 타이세츠데스|hù xiāng zūn zhòng shì zuì zhòng yào de|お互い^otagai を^o 尊重^sonchō する^suru 気持ち^kimochi が^ga 一番^ichiban 大切^taisetsu です。^desu
+#진로와 꿈
+좋아하는 일과 잘하는 일 사이에서 고민하고 있어요.|I'm torn between what I love and what I'm good at.|我在喜欢的事和擅长的事之间犹豫。|wǒ zài xǐhuan de shì hé shàncháng de shì zhījiān yóuyù|워 짜이 시환 더 스 허 샨창 더 스 쯔지엔 요우위|好きなことと得意なことの間で悩んでいます。|すきなことととくいなことのあいだでなやんでいます。|스키나 코토토 토쿠이나 코토노 아이다데 나얀데 이마스|wǒ zài xǐ huan de shì hé shàn cháng de shì zhī jiān yóu yù|好きな^sukina こと^koto と^to 得意な^tokuina こと^koto の^no 間^aida で^de 悩んで^nayande います。^imasu
+다양한 경험을 하면서 적성을 찾아 가세요.|Find your talents by trying many different things.|多积累经验，慢慢找到适合自己的方向吧。|duō jīlěi jīngyàn, mànmàn zhǎodào shìhé zìjǐ de fāngxiàng ba|뚜어 지레이 징옌, 만만 짜오따오 스허 쯔지 더 팡샹 바|いろいろな経験をしながら、自分に合う道を見つけてください。|いろいろなけいけんをしながら、じぶんにあうみちをみつけてください。|이로이로나 케이켕오 시나가라, 지붕니 아우 미치오 미츠케테 쿠다사이|duō jī lěi jīng yàn màn màn zhǎo dào shì hé zì jǐ de fāng xiàng ba|いろいろな^iroirona 経験^keiken を^o しながら、^shinagara 自分^jibun に^ni 合う^au 道^michi を^o 見つけて^mitsukete ください。^kudasai
+실패는 성공으로 가는 과정일 뿐입니다.|Failure is just a step on the way to success.|失败只是通往成功的一个过程。|shībài zhǐshì tōngwǎng chénggōng de yíge guòchéng|스빠이 쯔스 통왕 청꽁 더 이거 꾸어청|失敗は成功への過程にすぎません。|しっぱいはせいこうへのかていにすぎません。|십파이와 세이코-에노 카테이니 스기마셍|shī bài zhǐ shì tōng wǎng chéng gōng de yí ge guò chéng|失敗^shippai は^wa 成功^seikō へ^e の^no 過程^katei に^ni すぎません。^sugimasen
+오 년 후에 어떤 사람이 되고 싶어요?|What kind of person do you want to be in five years?|五年以后，你想成为什么样的人？|wǔnián yǐhòu, nǐ xiǎng chéngwéi shénmeyàng de rén|우니엔 이호우, 니 샹 청웨이 션머양 더 런|五年後、どんな人になりたいですか。|ごねんご、どんなひとになりたいですか。|고넹고, 돈나 히토니 나리타이데스카|wǔ nián yǐ hòu nǐ xiǎng chéng wéi shén me yàng de rén|五年後、^gonengo どんな^donna 人^hito に^ni なりたい^naritai です^desu か。^ka
+꿈을 이루려면 꾸준한 노력이 필요합니다.|You need steady effort to make your dreams come true.|要实现梦想，就需要不断努力。|yào shíxiàn mèngxiǎng, jiù xūyào búduàn nǔlì|야오 스시엔 멍샹, 지우 쉬야오 뿌똰 누리|夢をかなえるには、地道な努力が必要です。|ゆめをかなえるには、じみちなどりょくがひつようです。|유메오 카나에루니와, 지미치나 도료쿠가 히츠요-데스|yào shí xiàn mèng xiǎng jiù xū yào bú duàn nǔ lì|夢^yume を^o かなえる^kanaeru に^ni は、^wa 地道な^jimichina 努力^doryoku が^ga 必要^hitsuyō です。^desu
+#부탁과 협상
+가능하시다면 조건을 조금 조정해 주실 수 있을까요?|If possible, could you adjust the terms a little?|如果可以的话，能不能稍微调整一下条件？|rúguǒ kěyǐ dehuà, néng bùnéng shāowēi tiáozhěng yíxià tiáojiàn|루꾸어 커이 더화, 넝 뿌넝 샤오웨이 탸오쩡 이샤 탸오지엔|できれば、条件を少し調整していただけますか。|できれば、じょうけんをすこしちょうせいしていただけますか。|데키레바, 죠-켕오 스코시 쵸-세이 시테 이타다케마스카|rú guǒ kě yǐ de huà néng bù néng shāo wēi tiáo zhěng yí xià tiáo jiàn|できれば、^dekireba 条件^jōken を^o 少し^sukoshi 調整^chōsei して^shite いただけます^itadakemasu か。^ka
+서로에게 도움이 되는 방법을 찾아봅시다.|Let's look for a way that benefits both of us.|我们来找一个对双方都有利的办法吧。|wǒmen lái zhǎo yíge duì shuāngfāng dōu yǒulì de bànfǎ ba|워먼 라이 짜오 이거 뚜이 슈앙팡 또우 요우리 더 빤파 바|お互いのためになる方法を探しましょう。|おたがいのためになるほうほうをさがしましょう。|오타가이노 타메니 나루 호-호-오 사가시마쇼-|wǒ men lái zhǎo yí ge duì shuāng fāng dōu yǒu lì de bàn fǎ ba|お互い^otagai の^no ため^tame に^ni なる^naru 方法^hōhō を^o 探しましょう。^sagashimashō
+이 가격으로는 결정하기 어렵습니다.|It's hard to make a decision at this price.|这个价格让我很难做决定。|zhège jiàgé ràng wǒ hěn nán zuò juédìng|쩌거 쟈거 랑 워 헌 난 쭈어 쥐에띵|この値段では決めるのが難しいです。|このねだんではきめるのがむずかしいです。|코노 네당데와 키메루노가 무즈카시이데스|zhè ge jià gé ràng wǒ hěn nán zuò jué dìng|この^kono 値段^nedan で^de は^wa 決める^kimeru の^no が^ga 難しい^muzukashii です。^desu
+내부에서 의논한 뒤에 답변드리겠습니다.|We will discuss it internally and give you an answer.|我们内部商量以后再给您答复。|wǒmen nèibù shāngliang yǐhòu zài gěi nín dáfù|워먼 네이뿌 샹량 이호우 짜이 게이 닌 따푸|社内で相談してからお返事します。|しゃないでそうだんしてからおへんじします。|샤나이데 소-당 시테카라 오헨지 시마스|wǒ men nèi bù shāng liang yǐ hòu zài gěi nín dá fù|社内^shanai で^de 相談^sōdan して^shite から^kara お返事^ohenji します。^shimasu
+양해해 주셔서 진심으로 감사드립니다.|I sincerely thank you for your understanding.|衷心感谢您的理解。|zhōngxīngǎnxiè nín de lǐjiě|쫑신깐시에 닌 더 리지에|ご理解いただき、心から感謝いたします。|ごりかいいただき、こころからかんしゃいたします。|고리카이 이타다키, 코코로카라 칸샤 이타시마스|zhōng xīn gǎn xiè nín de lǐ jiě|ご理解^gorikai いただき、^itadaki 心^kokoro から^kara 感謝^kansha いたします。^itashimasu
+#뉴스와 사회
+최근 이 문제에 대한 관심이 높아지고 있습니다.|Interest in this issue has been growing recently.|最近，人们越来越关注这个问题。|zuìjìn, rénmen yuèláiyuè guānzhù zhège wèntí|쭈이진, 런먼 위에라이위에 꽌쭈 쩌거 원티|最近、この問題への関心が高まっています。|さいきん、このもんだいへのかんしんがたかまっています。|사이킹, 코노 몬다이에노 칸싱가 타카맛테 이마스|zuì jìn rén men yuè lái yuè guān zhù zhè ge wèn tí|最近、^saikin この^kono 問題^mondai へ^e の^no 関心^kanshin が^ga 高まって^takamatte います。^imasu
+전문가들은 신중한 접근이 필요하다고 말합니다.|Experts say that a careful approach is needed.|专家表示，需要谨慎对待。|zhuānjiā biǎoshì, xūyào jǐnshèn duìdài|쫜쟈 뺘오스, 쉬야오 진션 뚜이따이|専門家は慎重な対応が必要だと言っています。|せんもんかはしんちょうなたいおうがひつようだといっています。|셈몽카와 신쵸-나 타이오-가 히츠요-다토 잇테 이마스|zhuān jiā biǎo shì xū yào jǐn shèn duì dài|専門家^senmonka は^wa 慎重な^shinchōna 対応^taiō が^ga 必要だ^hitsuyōda と^to 言って^itte います。^imasu
+고령화 사회에 어떻게 대비해야 할까요?|How should we prepare for an aging society?|我们应该怎样应对老龄化社会？|wǒmen yīnggāi zěnyàng yìngduì lǎolínghuà shèhuì|워먼 잉까이 쩐양 잉뚜이 라오링화 셔후이|高齢化社会にどう備えるべきでしょうか。|こうれいかしゃかいにどうそなえるべきでしょうか。|코-레이카 샤카이니 도- 소나에루베키데쇼-카|wǒ men yīng gāi zěn yàng yìng duì lǎo líng huà shè huì|高齢化^kōreika 社会^shakai に^ni どう^dō 備えるべきでしょう^sonaerubekideshō か。^ka
+지역 사회의 협력 없이는 해결하기 어렵습니다.|It is hard to solve without the cooperation of the community.|没有社区的合作，很难解决这个问题。|méiyǒu shèqū de hézuò, hěnnán jiějué zhège wèntí|메이요우 셔취 더 허쭈어, 헌난 지에쥐에 쩌거 원티|地域社会の協力なしでは、解決が難しいです。|ちいきしゃかいのきょうりょくなしでは、かいけつがむずかしいです。|치이키 샤카이노 쿄-료쿠 나시데와, 카이케츠가 무즈카시이데스|méi yǒu shè qū de hé zuò hěn nán jiě jué zhè ge wèn tí|地域^chiiki 社会^shakai の^no 協力^kyōryoku なし^nashi で^de は、^wa 解決^kaiketsu が^ga 難しい^muzukashii です。^desu
+한쪽 이야기만 듣고 판단해서는 안 됩니다.|We shouldn't judge after hearing only one side of the story.|不能只听一方的话就下判断。|bùnéng zhǐ tīng yìfāng dehuà jiù xià pànduàn|뿌넝 쯔 팅 이팡 더화 지우 샤 판똰|片方の話だけを聞いて判断してはいけません。|かたほうのはなしだけをきいてはんだんしてはいけません。|카타호-노 하나시다케오 키이테 한당 시테와 이케마셍|bù néng zhǐ tīng yì fāng de huà jiù xià pàn duàn|片方^katahō の^no 話^hanashi だけ^dake を^o 聞いて^kiite 判断^handan して^shite は^wa いけません。^ikemasen
+#삶의 지혜
+늦었다고 생각할 때가 가장 빠른 때입니다.|It is never too late to start.|什么时候开始都不算晚。|shénme shíhou kāishǐ dōu búsuàn wǎn|션머 스호우 카이스 또우 뿌쏸 완|何かを始めるのに遅すぎることはありません。|なにかをはじめるのにおそすぎることはありません。|나니카오 하지메루노니 오소스기루 코토와 아리마셍|shén me shí hou kāi shǐ dōu bú suàn wǎn|何か^nanika を^o 始める^hajimeru の^no に^ni 遅すぎる^ososugiru こと^koto は^wa ありません。^arimasen
+다른 사람과 비교하지 말고 어제의 나와 비교하세요.|Compare yourself with who you were yesterday, not with others.|不要和别人比，要和昨天的自己比。|búyào hé biérén bǐ, yào hé zuótiān de zìjǐ bǐ|뿌야오 허 삐에런 삐, 야오 허 쭈어티엔 더 쯔지 삐|他人ではなく、昨日の自分と比べてください。|たにんではなく、きのうのじぶんとくらべてください。|타닝데와 나쿠, 키노-노 지붕토 쿠라베테 쿠다사이|bú yào hé bié rén bǐ yào hé zuó tiān de zì jǐ bǐ|他人^tanin で^de は^wa なく、^naku 昨日^kinō の^no 自分^jibun と^to 比べて^kurabete ください。^kudasai
+행복은 가까운 곳에 있다는 것을 깨달았어요.|I realized that happiness is close at hand.|我明白了幸福就在身边。|wǒ míngbai le xìngfú jiù zài shēnbiān|워 밍빠이 러 싱푸 지우 짜이 션삐엔|幸せは身近なところにあると気づきました。|しあわせはみぢかなところにあるときづきました。|시아와세와 미지카나 토코로니 아루토 키즈키마시타|wǒ míng bai le xìng fú jiù zài shēn biān|幸せ^shiawase は^wa 身近な^mijikana ところ^tokoro に^ni ある^aru と^to 気づきました。^kizukimashita
+말 한마디가 사람의 마음을 바꿀 수 있습니다.|A single word can change a person's heart.|一句话就可以改变一个人的心情。|yíjù huà jiù kěyǐ gǎibiàn yíge rén de xīnqíng|이쥐 화 지우 커이 까이삐엔 이거 런 더 신칭|たった一言が人の心を変えることもあります。|たったひとことがひとのこころをかえることもあります。|탓타 히토코토가 히토노 코코로오 카에루 코토모 아리마스|yí jù huà jiù kě yǐ gǎi biàn yí ge rén de xīn qíng|たった^tatta 一言^hitokoto が^ga 人^hito の^no 心^kokoro を^o 変える^kaeru こと^koto も^mo あります。^arimasu
+꾸준히 하다 보면 언젠가 결실을 볼 거예요.|If you keep at it, you will see results someday.|只要坚持下去，总有一天会有收获。|zhǐyào jiānchíxiàqù, zǒngyǒuyìtiān huì yǒu shōuhuò|쯔야오 지엔츠샤취, 쫑요우이티엔 후이 요우 소우후어|続けていれば、いつか実を結ぶでしょう。|つづけていれば、いつかみをむすぶでしょう。|츠즈케테 이레바, 이츠카 미오 무스부데쇼-|zhǐ yào jiān chí xià qù zǒng yǒu yì tiān huì yǒu shōu huò|続けて^tsuzukete いれば、^ireba いつか^itsuka 実^mi を^o 結ぶでしょう。^musubudeshō
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),U=[],LV=['초급','중급','고급'];let cv=0;
+/* 글자 묶음과 그 위에 얹을 발음: [[글자, 발음], …]. 문장부호는 앞 글자에 붙인다 */
+const han=(t,p)=>{const q=p.split(' '),o=[];for(const c of t)/\p{Script=Han}/u.test(c)?o.push([c,q.shift()]):o.at(-1)[0]+=c;return o};
+$('data').textContent.trim().split('\n').forEach(l=>{
+ if(l[0]=='@'){cv=+l[1];return}
+ if(l[0]=='#')return U.push({n:l.slice(1),v:cv,s:[]});
+ const a=l.split('|');U.at(-1).s.push({ko:a[0],en:[a[1]],zh:[a[2],a[3],a[4],han(a[2],a[8])],ja:[a[5],a[6],a[7],a[9].split(' ').map(x=>x.split('^'))]})});
+const L={en:{n:'영어',hi:'Hello!',c:'en-US',t:'en'},zh:{n:'중국어',hi:'你好！',c:'zh-CN',t:'zh-CN'},ja:{n:'일본어',hi:'こんにちは！',c:'ja-JP',t:'ja'}},K=Object.keys(L);
+const B=[0,1,2].map(v=>U.map((u,i)=>u.v==v?i:-1).filter(i=>i>=0));   /* 수준별 단원 번호. 새 단원은 항상 맨 뒤에 더한다(기록 유지) */
+const svg=(p,x='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${x}>${p}</svg>`;
+const SPK=svg('<path d="M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/>'),MIC=svg('<path d="M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/>'),STAR=svg('<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.500 9.700l5.900-.8z"/>','class="star"');
+const face=l=>{const b={en:['#fff','M14 12h72a10 10 0 0110 10v48a10 10 0 01-10 10H42L22 95V80h-8A10 10 0 014 70V22a10 10 0 0110-10z','#17151f'],zh:['#ffd98a','M50 6c28 0 46 16 46 38S78 82 50 82c-3 0-6 0-9-.6L18 95l5-19C11 69 4 58 4 44 4 22 22 6 50 6z','#3a0d05'],ja:['#fff','M50 8c14-8 28 0 31 12 12 4 18 18 12 30 4 14-6 28-21 28-6 6-18 8-26 4L26 96l2-17C12 80 2 66 7 51 0 38 7 23 20 20 23 8 38 2 50 8z','#221a00']}[l];
+return `<svg class="face" viewBox="0 0 100 100" aria-hidden="true"><path d="${b[1]}" fill="${b[0]}"/><g fill="${b[2]}"><ellipse cx="34" cy="35" rx="5.500" ry="7.500"/><ellipse cx="66" cy="35" rx="5.500" ry="7.500"/><circle cx="36" cy="32" r="2" fill="#fff"/><circle cx="68" cy="32" r="2" fill="#fff"/></g><g class="m"><path d="M31 50h38c0 15-8 24-19 24s-19-9-19-24z" fill="${b[2]}"/><path d="M39 67c4-6 18-6 22 0-3 4.500-6.500 7-11 7s-8-2.500-11-7z" fill="#ff7d6b"/></g></svg>`};
+const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* 기록: u[언어][단원]={s:[점수×5],d:완료일} · days[날짜]=말한 문장 수 · star[id]={on,t} · lv[언어]={v:수준,t} · 점수 -1은 직접 확인 */
+const KEY='speak5';let S={u:{en:{},zh:{},ja:{}},days:{},star:{},lv:{}};
+const mx=(a,b)=>a==null?b??null:b==null?a:Math.max(a,b);
+function merge(a,b){const r={u:{},days:{...a.days},star:{...a.star},lv:{...a.lv}};
+ for(const l of K){r.u[l]={...(a.u?.[l]||{})};for(const i in b.u?.[l]||{}){const x=r.u[l][i],y=b.u[l][i];r.u[l][i]=x?{s:[0,1,2,3,4].map(k=>mx(x.s[k],y.s[k])),d:[x.d,y.d].filter(Boolean).sort().at(-1)||null}:y}}
+ for(const d in b.days||{})r.days[d]=Math.max(r.days[d]||0,b.days[d]);
+ for(const i in b.star||{})if(!r.star[i]||r.star[i].t<b.star[i].t)r.star[i]=b.star[i];
+ for(const l in b.lv||{})if(!r.lv[l]||r.lv[l].t<b.lv[l].t)r.lv[l]=b.lv[l];
+ return r}
+const lvOf=l=>S.lv[l]?.v||0;
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S=merge(S,o)}catch{}
+let ref=null,busy=0,again=0;
+async function sync(){if(!ref)return;if(busy){again=1;return}busy=1;
+ try{const g=await ref.get();if(!g.metadata?.fromCache){const old=g.exists?JSON.parse(JSON.stringify(g.data())):null;if(old)S=merge(S,old);local();
+  const now=JSON.stringify(S);if(!old||JSON.stringify(merge(merge({u:{},days:{},star:{}},old),S))!==JSON.stringify(merge({u:{},days:{},star:{}},old)))await ref.set(JSON.parse(now))}}catch{}
+ busy=0;if(again){again=0;sync()}}
+const save=()=>{local();sync()};
+let tts=null;
+(async()=>{const c=window.claude;if(!c?.use)return;
+ c.use('tts').then(t=>{tts=t}).catch(()=>{});
+ try{const[db,user]=await Promise.all([c.use('db'),c.use('user')]);const id=user&&await user.id();if(db&&id){ref=db.doc('data/users/'+id+'/main');await sync();if(!$('home').hidden)home()}}catch{}})();
+
+/* 말하는 속도 0.5~1.5배. 두 화면의 조절 막대가 함께 움직인다 */
+let spd=1;try{spd=Math.min(1.5,Math.max(.5,+localStorage.getItem(KEY+'spd')||1))}catch{}
+const SPD=[...document.querySelectorAll('.spd')];
+SPD.forEach((d,i)=>{d.innerHTML=`<span>속도</span><button data-d="-1" aria-label="느리게">−</button><input type="range" id="spd${i}" min="0.5" max="1.5" step="0.1" aria-label="말하는 속도"><button data-d="1" aria-label="빠르게">+</button><output></output>`;
+ d.onclick=e=>{const b=e.target.closest('button');if(b)setSpd(spd+b.dataset.d/10,1)};d.querySelector('input').oninput=e=>setSpd(+e.target.value);d.querySelector('input').onchange=()=>again5()});
+function setSpd(v,play){spd=Math.round(Math.min(1.5,Math.max(.5,v))*10)/10;try{localStorage.setItem(KEY+'spd',spd)}catch{}SPD.forEach(d=>{d.querySelector('input').value=spd;d.querySelector('input').setAttribute('aria-valuetext',spd.toFixed(1)+'배');d.querySelector('output').textContent=spd.toFixed(1)+'배'});if(play)again5()}
+const again5=()=>{if(!$('play').hidden&&!$('q').hidden&&!rec)say(l,U[u].s[k][l][0])};
+/* 소리: 기기 음성 우선, 없으면 Claude 음성 */
+const syn=window.speechSynthesis;let vs=[];const lv=()=>{vs=syn?.getVoices()||[]};lv();syn?.addEventListener?.('voiceschanged',lv);
+let tk=0;const talk=on=>document.body.classList.toggle('talk',on);
+function hush(){tk++;try{syn?.cancel()}catch{}try{tts?.stop()}catch{}talk(false)}
+function say(l,t,slow){hush();const me=tk,p=L[l].c.slice(0,2),done=()=>{if(me==tk)talk(false)};
+ const vl=vs.filter(v=>v.lang.toLowerCase().startsWith(p)),v=vl.find(v=>v.lang.replace('_','-')==L[l].c&&/google|natural|premium|siri/i.test(v.name))||vl.find(v=>v.lang.replace('_','-')==L[l].c)||vl[0];
+ const bad=()=>{if(me!=tk)return;done();note('이 화면에서는 소리를 낼 수 없어요. Chrome에서 열면 들을 수 있어요.')};
+ if(syn&&(v||!tts)){const u=new SpeechSynthesisUtterance(t);u.lang=L[l].c;if(v)u.voice=v;u.rate=slow?.6:spd;u.onend=done;u.onerror=e=>/cancel|interrupt/.test(e.error)?done():bad();talk(true);setTimeout(()=>{if(me==tk)syn.speak(u)},60)}
+ else if(tts){talk(true);tts.speak(t,{language:L[l].t,rate:slow?.7:Math.max(.7,spd)}).then(done).catch(bad)}else bad()}
+function note(t){const f=$('fb');if(!$('play').hidden){f.innerHTML='<p></p>';f.firstChild.textContent=t}else{$('nt')?.remove();const p=document.createElement('p');p.id='nt';p.textContent=t;$('list').before(p)}}
+
+/* 채점 */
+const CT={"i'm":'i am',"what's":'what is',"it's":'it is',"i'll":'i will',"i'd":'i would',"you're":'you are',"that's":'that is',"let's":'let us',"can't":'can not',"don't":'do not',cannot:'can not','wi-fi':'wifi',ok:'okay',one:'1',two:'2',three:'3',four:'4',five:'5',"won't":'will not',"there's":'there is',seven:'7'};
+const ew=w=>{w=w.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9'-]/g,'');return (CT[w]||w.replace(/n't$/,' not').replace(/'ve$/,' have').replace(/'re$/,' are').replace(/'ll$/,' will').replace(/'d$/,' would').replace(/'m$/,' am')).split(' ').filter(Boolean)};
+const N='〇一二三四五六七八九';
+const ch=c=>/\d/.test(c)?N[c]:/[她它]/.test(c)?'他':c=='两'?'二':/[ァ-ヶ]/.test(c)?String.fromCharCode(c.charCodeAt(0)-96):c;
+const cs=s=>[...s.normalize('NFKC')].filter(c=>/[\p{L}\p{N}ー]/u.test(c)).map(ch);
+/* 일본어: 같은 말의 다른 표기(가나·한자)는 문장의 표기에 맞춰 준다. 문장 쪽은 바꾸지 않는다 */
+const JV='ください 下さい,こと 事,とき 時,ため 為,よう 様,いただ 頂,ほう 方,分か わか,でき 出来,おすすめ お勧め,おすすめ お薦め,おすすめ オススメ,ほか 他,面白 おもしろ,お願い おねがい,一つ ひとつ,一つ 1つ,二つ ふたつ,二つ 2つ,難し むずかし,いい 良い,よい 良い,よければ 良ければ,よく 良く,たくさん 沢山,なくした 無くした,うれし 嬉し,かなえ 叶え,ありがとう 有難う,ありがとう 有り難う,ございます 御座います,よろしく 宜しく,はじめまして 初めまして,はじめまして 始めまして,おいしい 美味しい,あきらめ 諦め,いくら 幾ら,ひき 引き,挨拶 あいさつ,しかた 仕方,あと 後,なし 無し,すべて 全て,大切 たいせつ,お互い おたがい,身近 みぢか,着いたら ついたら,いたし 致し,私 わたし,初め 始め,どうして 何故,ところ 所'.split(',').flatMap(p=>{const[a,b]=p.split(' ');return[[a,b],[b,a]]});
+const fitJa=(t,h)=>{h=h.replace(/wi-?\s?fi/gi,'ワイファイ');for(const[a,b]of JV)if(t.includes(a)&&!t.includes(b)&&h.includes(b)&&!h.includes(a))h=h.replaceAll(b,a);return h};
+const toks=(l,s)=>l=='en'?s.replace(/wi fi/gi,'wifi').replace(/(\d+):00/g,'$1').split(/\s+/).flatMap(ew):cs(s);
+function lcs(a,b){const d=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1));for(let i=a.length;i--;)for(let j=b.length;j--;)d[i][j]=a[i]==b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+ const h=new Set;let i=0,j=0;while(i<a.length&&j<b.length)a[i]==b[j]?(h.add(i),i++,j++):d[i+1][j]>=d[i][j+1]?i++:j++;return h}
+function grade(l,x,heard){let best={p:-1};for(const h of heard){const b=toks(l,l=='ja'?fitJa(x[0],h):h);if(!b.length)continue;const a=toks(l,x[0]),m=lcs(a,b);let p=200*m.size/(a.length+b.length);
+ if(l=='ja'){const k=toks(l,x[1]),c=toks(l,h);p=Math.max(p,200*lcs(k,c).size/(k.length+c.length))}
+ p=Math.round(p);if(p>best.p)best={p,m,h}}return best}
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function paint(l,t,g){if(!g||g.p<0)return esc(t);let i=0;const all=g.p>=95,o=n=>{let k=true;while(n--)k=g.m.has(i++)&&k;return all||k};
+ if(l=='en')return t.split(' ').map(w=>`<span class="${o(ew(w).length)?'y':'n'}">${esc(w)}</span>`).join(' ');}
+
+/* 홈 */
+const full=e=>!!e&&e.s.every(v=>v!=null),cnt=e=>e?e.s.filter(v=>v!=null).length:0;
+const avg=e=>{const a=e.s.filter(v=>v>=0&&v!=null);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null};
+function pick(l){const b=B[lvOf(l)],i=b.find(i=>!full(S.u[l][i]));if(i!=null)return i;return b.map(i=>[avg(S.u[l][i])??50,S.u[l][i].d||'',i]).sort((a,b)=>a[1]<b[1]?-1:a[1]>b[1]?1:a[0]-b[0])[0][2]}
+function home(){const t=day();let n=0,o=(S.days[t]||0)>=5?0:-1;while((S.days[day(o)]||0)>=5){n++;o--}
+ $('streak').textContent=n?`${n}일 연속`:'오늘 첫날';
+ $('week').innerHTML=[-6,-5,-4,-3,-2,-1,0].map(o=>{const d=new Date();d.setDate(d.getDate()+o);const y=(S.days[day(o)]||0)>=5;return`<li class="${y?'on':''}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일 ${y?'완료':'미완료'}">${'일월화수목금토'[d.getDay()]}</li>`}).join('');
+ $('bands').innerHTML=K.map(l=>{const v=lvOf(l),b=B[v],dn=b.find(i=>S.u[l][i]?.d==t&&full(S.u[l][i])),i=pick(l),all=b.every(i=>full(S.u[l][i])),c=dn!=null?5:all?0:cnt(S.u[l][i]);
+  return`<section class="band ${l}" aria-label="${L[l].n}"><div class="w">${face(l)}<div><span class="j" lang="${L[l].c}">${L[l].hi}</span><small>${L[l].n} · ${dn!=null?'오늘 5문장 완료':(all?'복습: ':`${i-b[0]+1}일차 `)+U[i].n}</small><span class="dots">${[0,1,2,3,4].map(k=>`<i class="${k<c?'f':''}"></i>`).join('')}</span><div class="lvs" role="group" aria-label="${L[l].n} 수준">${LV.map((n,k)=>`<button data-v="${k}" data-l="${l}" aria-pressed="${k==v}">${n}</button>`).join('')}</div><button class="go j" data-l="${l}">${dn!=null?'5문장 더':c?'이어서 말하기':'말하기 시작'}</button></div></div></section>`}).join('');list()}
+$('bands').onclick=e=>{const b=e.target.closest('[data-l]');if(b){const l=b.dataset.l;if(b.dataset.v!=null){S.lv[l]={v:+b.dataset.v,t:Date.now()};save();if(tab!='star')tab=l;$('list').innerHTML='';home()}else open(l,pick(l))}};
+let tab='en';
+const ruby=(l,x,g)=>{let i=0;return x[l][3].map(([t,p])=>`<span class="rb"><i aria-hidden="true">${p}</i><span>${[...t].map(c=>{if(!g||!cs(c).length)return esc(c);const y=g.m.has(i++)||g.p>=95;return`<span class="${y?'y':'n'}">${esc(c)}</span>`}).join('')}</span></span>`).join('')};
+const row=(l,i,k)=>{const x=U[i].s[k],id=l+i+'-'+k,on=S.star[id]?.on;return`<div class="row"><div><p class="t" lang="${L[l].c}">${x[l][3]?ruby(l,x):x[l][0]}</p>${x[l][2]?`<p class="k">${x[l][2]}</p>`:''}<p class="k">${x.ko}</p></div><button class="ic" data-say="${l},${i},${k}" aria-label="듣기">${SPK}</button><button class="ic ${on?'on':''}" data-star="${id}" aria-pressed="${!!on}" aria-label="즐겨찾기">${STAR}</button></div>`};
+function list(){const op=new Set([...$('list').querySelectorAll('details[open]')].map(d=>d.dataset.i));
+ $('tabs').innerHTML=[...K.map(l=>[l,L[l].n]),['star','즐겨찾기']].map(([v,n])=>`<button data-t="${v}" aria-pressed="${v==tab}">${n}</button>`).join('');
+ $('lvt').hidden=tab=='star';if(tab!='star')$('lvt').innerHTML=LV.map((n,k)=>`<button data-v="${k}" aria-pressed="${k==lvOf(tab)}">${n}</button>`).join('');
+ if(tab=='star'){const a=Object.keys(S.star).filter(i=>S.star[i].on).map(i=>/^(..)(\d+)-(\d)$/.exec(i)).filter(Boolean);$('list').innerHTML=a.length?a.map(m=>row(m[1],+m[2],+m[3])).join(''):'<p>어려운 문장에 별을 누르면 여기에 모입니다.</p>';return}
+ $('list').innerHTML=B[lvOf(tab)].map((i,q)=>{const u=U[i],e=S.u[tab][i],a=full(e)?avg(e):null;return`<details data-i="${i}" ${op.has(''+i)?'open':''}><summary><span class="j">${q+1}. ${u.n}</span><span>${full(e)?(a==null?'완료':a+'점'):cnt(e)?cnt(e)+'/5':''}</span></summary>${u.s.map((_,k)=>row(tab,i,k)).join('')}<button class="start" data-go="${i}">이 5문장 말하기</button></details>`}).join('')}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;$('list').innerHTML='';list()}};
+$('lvt').onclick=e=>{const b=e.target.closest('[data-v]');if(b){S.lv[tab]={v:+b.dataset.v,t:Date.now()};save();$('list').innerHTML='';home()}};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.say){const[l,i,k]=d.say.split(',');say(l,U[i].s[k][l][0])}
+ else if(d.star){S.star[d.star]={on:!S.star[d.star]?.on,t:Date.now()};save();list()}
+ else if(d.go)open(tab,+d.go)};
+
+/* 연습 */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let l,u,k,run=[],self=!SR,rec=null,hid=false,why=SR?'':'이 화면에서는 음성 채점이 안 돼요. Chrome에서 열면 점수가 나옵니다.';
+const pos=v=>{try{v?localStorage.setItem(KEY+'pos',JSON.stringify(v)):localStorage.removeItem(KEY+'pos')}catch{}};
+function open(a,b,at,r){l=a;u=b;const e=S.u[l][u];run=r||(e&&!full(e)?[...e.s]:[null,null,null,null,null]);k=at??Math.max(0,run.indexOf(null));
+ $('home').hidden=true;$('play').hidden=false;$('play').className=l;$('q').hidden=false;$('end').hidden=true;$('pf').innerHTML=face(l);scrollTo(0,0);show(true)}
+function dots(){$('pd').innerHTML=run.map((v,i)=>`<i class="${v!=null?'f':i==k?'cur':''}"></i>`).join('')}
+function words(g){const x=U[u].s[k][l];$('tx').lang=L[l].c;$('tx').innerHTML=x[3]?ruby(l,U[u].s[k],g?.p>=0&&g):paint(l,x[0],g);$('rd').textContent=l=='ja'?x[1]:'';$('rd').lang='ja';$('rd').hidden=l!='ja'||x[1]==x[0];$('hg').textContent=x[2]||'';$('hg').hidden=!x[2]}
+function cover(){$('words').className=hid?'hid':'';$('words').setAttribute('aria-hidden',hid);$('hide').textContent=hid?'문장 보기':'가리고 말하기';$('hide').setAttribute('aria-pressed',hid)}
+function mode(){$('self').hidden=!self;$('mic').hidden=self;$('why').textContent=(why?why+' ':'')+'듣고 소리 내어 말한 뒤 골라 주세요.';$('noscore').textContent=self?'마이크로 채점하기':'채점 없이 따라 말하기';$('noscore').hidden=!SR}
+function show(auto){stop();$('un').textContent=`${L[l].n} ${LV[U[u].v]} · ${U[u].n} ${k+1}/5`;$('ko').textContent=U[u].s[k].ko;words();$('fb').innerHTML='';$('next').hidden=run[k]==null;$('next').textContent=k<4?'다음 문장':'결과 보기';dots();cover();mode();micUI();pos({l,u,k,run,t:Date.now()});if(auto&&!hid)say(l,U[u].s[k][l][0])}
+function micUI(){$('mic').classList.toggle('live',!!rec);$('mic').innerHTML=MIC+(rec?'듣고 있어요 (누르면 끝)':'눌러서 말하기')}
+function put(p){const first=run[k]==null;run[k]=mx(run[k],p);const e=S.u[l][u]||{s:[null,null,null,null,null],d:null};e.s=e.s.map((v,i)=>i==k?mx(v,run[k]):v);S.u[l][u]=e;
+ if(first){const t=day();S.days[t]=(S.days[t]||0)+1}
+ if(run.every(v=>v!=null)&&full(e))e.d=day();
+ save();dots();$('next').hidden=false;pos({l,u,k,run,t:Date.now()})}
+function stop(){if(rec){const r=rec;rec=null;r.onend=r.onresult=r.onerror=null;try{r.abort()}catch{}}}
+$('mic').onclick=()=>{if(rec){try{rec.stop()}catch{}return}hush();const r=new SR;let heard=[],err='';r.lang=L[l].c;r.interimResults=true;r.maxAlternatives=5;r.continuous=false;
+ r.onresult=e=>{const R=[...e.results];heard=[R.map(x=>x[0].transcript).join(' '),...R.flatMap(x=>[...x].map(a=>a.transcript))];if(!hid)note(heard[0])};
+ r.onerror=e=>{err=e.error};
+ r.onend=()=>{rec=null;micUI();
+  if(/not-allowed|service|audio-capture/.test(err)){self=true;why='마이크를 쓸 수 없는 화면이에요. Claude 앱 대신 Chrome에서 열면 채점됩니다.';$('fb').innerHTML='';return mode()}
+  if(!heard.length)return note(err=='network'?'인터넷 연결을 확인하고 다시 눌러 주세요.':err=='language-not-supported'?'이 기기는 이 언어의 음성 인식을 지원하지 않아요.':'소리를 듣지 못했어요. 조금 더 크게 말해 보세요.');
+  const g=grade(l,U[u].s[k][l],heard);if(g.p<0)return note('소리를 듣지 못했어요. 다시 말해 보세요.');words(g);put(g.p);if(hid){hid=false;cover()}
+  $('fb').innerHTML=`<p class="j">${g.p}점 · ${g.p>=90?'아주 정확해요':g.p>=70?'잘했어요':'한 번 더 해 볼까요?'}</p><p>들린 말: <span lang="${L[l].c}">${esc(g.h)}</span></p>`};
+ rec=r;try{r.start()}catch{rec=null}micUI();if(rec){note('지금 말해 보세요.');setTimeout(()=>{if(rec==r){try{r.stop()}catch{}setTimeout(()=>{if(rec==r){const f=r.onend;stop();f()}},1500)}},12000)}};
+$('self').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;hush();if(b.dataset.s=='so')S.star[l+u+'-'+k]={on:true,t:Date.now()};put(-1);if(hid){hid=false;cover()}note(b.dataset.s=='so'?'즐겨찾기에 담았어요. 나중에 다시 연습해요.':'좋아요!')};
+$('hear').innerHTML=SPK+'듣기';
+$('hear').onclick=()=>{stop();micUI();say(l,U[u].s[k][l][0])};$('slow').onclick=()=>{stop();micUI();say(l,U[u].s[k][l][0],1)};
+$('hide').onclick=()=>{hid=!hid;if(hid)words();cover()};
+$('noscore').onclick=()=>{stop();hush();self=!self;why='';mode();micUI()};
+$('next').onclick=()=>{hush();stop();if(k<4){k++;show(true)}else finish()};
+function finish(){pos();$('q').hidden=true;$('end').hidden=false;const a=avg({s:run}),nx=K.find(x=>x!=l&&!Object.values(S.u[x]).some(e=>e.d==day()&&full(e)));$('un').textContent=`${L[l].n} ${LV[U[u].v]} · ${U[u].n}`;$('ko').textContent='5문장을 모두 말했어요';
+ $('end').innerHTML=`<p class="j big" style="margin:0">${a==null?'완료':a+'점'}</p><ul class="res">${U[u].s.map((x,i)=>`<li><span lang="${L[l].c}">${x[l][0]}</span><b>${run[i]<0?'직접 확인':run[i]+'점'}</b></li>`).join('')}</ul><div class="r">${nx?`<button class="main j" data-n="${nx}">${L[nx].n}도 말하기</button>`:''}<button data-a="1">다시 연습</button><button data-h="1">처음으로</button></div>`;scrollTo(0,0)}
+$('end').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.n)open(d.n,pick(d.n));else if(d.a)open(l,u,0,[null,null,null,null,null]);else close()};
+function close(){hush();stop();pos();$('play').hidden=true;$('home').hidden=false;home();scrollTo(0,0)}
+$('quit').onclick=close;
+addEventListener('pagehide',()=>{hush();stop()});
+setSpd(spd);home();
+/* 마이크 허용 뒤 새로고침되어도 하던 문장으로 복귀 */
+try{const p=JSON.parse(localStorage.getItem(KEY+'pos'));if(p&&L[p.l]&&U[p.u]&&Date.now()-p.t<6e5){open(p.l,p.u,p.k,p.run);hush()}}catch{}
+}
+</script>
+</body></html>

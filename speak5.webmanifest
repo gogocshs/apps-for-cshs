@@ -2,7 +2,7 @@
  "id": "/apps-for-cshs/speak5.html",
  "name": "말을 해, 하루 5문장",
  "short_name": "말을 해",
- "description": "하루 5문장 영어·중국어·일본어 말하기",
+ "description": "상황별 문장, 단어 카드, 복습, 번역",
  "lang": "ko",
  "start_url": "speak5.html",
  "scope": "speak5.html",
@@ -26,7 +26,7 @@
  "shortcuts": [
   {
    "name": "영어 말하기",
-   "short_name": "영어",
+   "short_name": "영어 말하기",
    "url": "speak5.html#en",
    "icons": [
     {
@@ -37,7 +37,7 @@
   },
   {
    "name": "중국어 말하기",
-   "short_name": "중국어",
+   "short_name": "중국어 말하기",
    "url": "speak5.html#zh",
    "icons": [
     {
@@ -48,8 +48,19 @@
   },
   {
    "name": "일본어 말하기",
-   "short_name": "일본어",
+   "short_name": "일본어 말하기",
    "url": "speak5.html#ja",
+   "icons": [
+    {
+     "src": "speak5-icon.png",
+     "sizes": "512x512"
+    }
+   ]
+  },
+  {
+   "name": "번역",
+   "short_name": "번역",
+   "url": "speak5.html#tr",
    "icons": [
     {
      "src": "speak5-icon.png",

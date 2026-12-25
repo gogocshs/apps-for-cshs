@@ -1,5 +1,5 @@
 /* 말을 해: 저장해 둔 파일로 인터넷 없이 열기. speak5 파일만 다룬다 */
-const C='speak5-v7';
+const C='speak5-v8';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('speak5-')&&n!=C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin||!/\/speak5[^/]*(\/|$)/.test(u.pathname))return;

@@ -3,6 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>말을 해, 하루 5문장</title>
 <meta name="claude:search" content="하루 5문장씩 영어, 중국어, 일본어를 초급·중급·고급 수준별로 소리 내어 연습하는 말하기 앱. 재생 속도를 조절할 수 있다. 원어 발음을 듣고 따라 말하면 음성 인식으로 점수를 매기고, 연속 학습일과 진도를 기록한다. 파랑, 빨강, 노랑 띠마다 말하는 얼굴이 있는 화면. 듀오링고 같은 외국어 회화, 섀도잉, speaking practice app.">
+<link rel="manifest" href="speak5.webmanifest">
+<link rel="icon" href="speak5-icon.png"><link rel="apple-touch-icon" href="speak5-icon.png">
+<meta name="theme-color" content="#2447e8"><meta name="apple-mobile-web-app-title" content="말을 해">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15141a);--ink:light-dark(#17151f,#f5f2ea);--soft:light-dark(#f1eee6,#24222c);--mute:light-dark(#5d5966,#b3aebd);--ok:light-dark(#0b7a43,#5fdc97);--no:light-dark(#c22a12,#ff8f78)}
@@ -39,6 +42,11 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-
 </style>
 <header class="w top"><div><h1>말을 해</h1><p>하루 5문장, 소리 내어 말하기</p></div>
 <div class="st"><b class="j" id="streak"></b><ul class="wk" id="week"></ul></div></header>
+<style>
+#add{padding-bottom:14px}#add button,#add a{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;background:var(--ink);color:var(--bg);border-radius:14px;text-decoration:none;font-size:18px}
+#add svg{width:22px}#how{margin:10px 0 0;font-size:16px}
+</style>
+<div class="w" id="add" hidden><button class="j" id="inst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM12 8v7M9 12l3 3 3-3"/></svg>홈 화면에 추가</button><a class="j" id="ext" hidden>Chrome으로 열기</a><p id="how" role="status"></p></div>
 <div id="bands"></div>
 <style>
 .spd{display:flex;align-items:center;gap:6px;max-width:440px}.spd span,.spd output{flex:none;font-size:15px}.spd output{min-width:3.2em;text-align:right;font-weight:700}.spd input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}.spd button{background:var(--soft);width:44px;padding:0;font-size:22px;line-height:1;flex:none}
@@ -475,8 +483,18 @@ function close(){hush();stop();pos();$('play').hidden=true;$('home').hidden=fals
 $('quit').onclick=close;
 addEventListener('pagehide',()=>{hush();stop()});
 setSpd(spd);home();
+/* 홈 화면에 추가. 카카오톡 안의 창에서는 설치와 마이크가 안 되므로 바깥 브라우저로 보낸다 */
+{const ua=navigator.userAgent,app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;let ask=null;
+ if(/KAKAOTALK/i.test(ua)){$('add').hidden=false;$('inst').hidden=true;$('ext').hidden=false;$('ext').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0]);$('how').textContent='카카오톡 안에서는 마이크 채점이 안 돼요. Chrome에서 열어 주세요.'}
+ else if(!app)$('add').hidden=false;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+ addEventListener('appinstalled',()=>{$('add').hidden=true});
+ $('inst').onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt();const c=await a.userChoice;if(c.outcome=='accepted')$('add').hidden=true;return}
+  $('how').textContent=/iPhone|iPad/.test(ua)?'아래쪽 공유 버튼을 누르고 "홈 화면에 추가"를 고르세요.':/Android/.test(ua)?'오른쪽 위 메뉴(⋮)를 누르고 "홈 화면에 추가" 또는 "앱 설치"를 고르세요.':'휴대폰 Chrome에서 이 주소를 열고 다시 눌러 주세요.'}}
 /* 마이크 허용 뒤 새로고침되어도 하던 문장으로 복귀 */
 try{const p=JSON.parse(localStorage.getItem(KEY+'pos'));if(p&&L[p.l]&&U[p.u]&&Date.now()-p.t<6e5){open(p.l,p.u,p.k,p.run);hush()}}catch{}
+/* 아이콘을 길게 눌러 나오는 언어 바로가기(#en·#zh·#ja) */
+const jump=()=>{const h=location.hash.slice(1);if(L[h]){history.replaceState(null,'',location.pathname);open(h,pick(h))}};addEventListener('hashchange',jump);jump();
 }
 </script>
 </body></html>

@@ -1,0 +1,61 @@
+{
+ "id": "/apps-for-cshs/speak5.html",
+ "name": "말을 해, 하루 5문장",
+ "short_name": "말을 해",
+ "description": "하루 5문장 영어·중국어·일본어 말하기",
+ "lang": "ko",
+ "start_url": "speak5.html",
+ "scope": "speak5.html",
+ "display": "standalone",
+ "background_color": "#2447e8",
+ "theme_color": "#2447e8",
+ "icons": [
+  {
+   "src": "speak5-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "speak5-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "영어 말하기",
+   "short_name": "영어",
+   "url": "speak5.html#en",
+   "icons": [
+    {
+     "src": "speak5-icon.png",
+     "sizes": "512x512"
+    }
+   ]
+  },
+  {
+   "name": "중국어 말하기",
+   "short_name": "중국어",
+   "url": "speak5.html#zh",
+   "icons": [
+    {
+     "src": "speak5-icon.png",
+     "sizes": "512x512"
+    }
+   ]
+  },
+  {
+   "name": "일본어 말하기",
+   "short_name": "일본어",
+   "url": "speak5.html#ja",
+   "icons": [
+    {
+     "src": "speak5-icon.png",
+     "sizes": "512x512"
+    }
+   ]
+  }
+ ]
+}
